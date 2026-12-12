@@ -4,11 +4,11 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T13:03:00Z`
+Last updated: `2026-12-12T13:05:27Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **T12, T15**
-Active ticket: **none**
+Next ready ticket: **T14 and T17 (after T12/T15)**
+Active ticket: **T12 (codex-edit-ui), T15 (codex-history)**
 Last completed ticket: **T10 (75aa150)**
 
 ## 1. Rules for every agent
@@ -84,10 +84,10 @@ A solo agent may include the claim in the implementation commit instead.
 | T09 | Backend ticket create | Backend | `done` | T06 | codex-create | `95cf542` | Completed 2026-12-12T12:00:46Z. 36 create cases; 89 backend tests pass. |
 | T10 | Frontend ticket create | Frontend | `done` | T09, T07 | codex-create-ui | `75aa150` | Completed 2026-12-12T13:03:00Z. Build and 53/53 browser checks passed. |
 | T11 | Backend update + history write | Backend | `done` | T09 | codex-update | `42f6288` | Completed 2026-12-12T12:24:24Z. 66 update cases; 155 backend tests pass. |
-| T12 | Frontend edit + assign | Frontend | `todo` | T11, T08 | - | - | - |
+| T12 | Frontend edit + assign | Frontend | `in_progress` | T11, T08 | codex-edit-ui | - | Started 2026-12-12T13:05:27Z |
 | T13 | Backend notes | Backend | `done` | T11 | codex-notes | `eeee383` | Completed 2026-12-12T13:03:00Z. 19 notes tests; 174 backend tests pass. |
 | T14 | Frontend notes | Frontend | `todo` | T13, T12 | - | - | - |
-| T15 | Backend history read | Backend | `todo` | T11 | - | - | - |
+| T15 | Backend history read | Backend | `in_progress` | T11 | codex-history | - | Started 2026-12-12T13:05:27Z |
 | T16 | Frontend history | Frontend | `todo` | T15, T12 | - | - | - |
 | T17 | Backend analytics | Backend | `todo` | T06, T04 | - | - | - |
 | T18 | Frontend analytics | Frontend | `todo` | T17, T05 | - | - | - |
@@ -243,6 +243,8 @@ rewrite earlier rows.
 | 2026-12-12T12:25:56Z | codex-main | T13 | Claimed notes backend in parallel | - |
 | 2026-12-12T13:03:00Z | codex-create-ui | T10 | Create form and one-time password panel complete | `75aa150` |
 | 2026-12-12T13:03:00Z | codex-notes | T13 | Agent-only notes endpoints complete | `eeee383` |
+| 2026-12-12T13:05:27Z | codex-main | T12 | Claimed edit UI in parallel | - |
+| 2026-12-12T13:05:27Z | codex-main | T15 | Claimed history read in parallel | - |
 
 ## 11. Handoff
 

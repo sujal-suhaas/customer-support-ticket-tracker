@@ -10,6 +10,7 @@ temporary Playwright tooling outside the app.
 | Backend suite | `cd backend; .\.venv\Scripts\python -m pytest -q --disable-warnings` | Pass: 210 collected, 0 failures |
 | Hardening suite | `cd backend; .\.venv\Scripts\python -m pytest -q tests/test_hardening.py` | Pass: 10/10 |
 | Concurrent status race | Two simultaneous PATCHes from `In Progress` | Pass: one `200`, one `409`; final row matched the winner |
+| Windows clone startup | `git -c core.autocrlf=true clone ...; docker compose up --build -d` | Pass: `entrypoint.sh` had 0 CRLF, container healthy, login succeeded |
 | Frontend build | `cd frontend; npm run build` | Pass: `tsc --noEmit` + Vite, 96 modules |
 | Fresh-volume start | `docker compose down -v; docker compose up --build -d` | Pass: volume and network recreated, image built, container healthy |
 | Health | `GET /api/health` | Pass: `{"status":"ok"}` |
@@ -73,9 +74,10 @@ issues. All were fixed after the original T00-T19 verification:
 
 Evidence: `210` backend tests pass, including `tests/test_hardening.py`
 (10/10); the frontend build passes; a fresh `docker compose down -v` /
-`up --build` run is healthy; a live two-client status race returned one `200`
-and one `409`; and 19/19 Playwright checks covered partial saves, stale-page
-preservation, no-op saves, session expiry, and both roles.
+`up --build` run is healthy; a fresh Windows clone with `core.autocrlf=true`
+built and ran healthy with LF shell scripts; a live two-client status race
+returned one `200` and one `409`; and 19/19 Playwright checks covered partial
+saves, stale-page preservation, no-op saves, session expiry, and both roles.
 
 ## 3. PDF checklist
 

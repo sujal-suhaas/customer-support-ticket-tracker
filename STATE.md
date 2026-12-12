@@ -285,10 +285,11 @@ fixed in `f7197dc`:
 - Alembic imports all models for autogenerate.
 
 Evidence: 210 backend tests pass, the frontend build passes, a fresh Docker
-volume is healthy, a live concurrent status race produced exactly one `200` and
-one `409`, and 19/19 Playwright hardening checks passed for partial saves,
-stale-page protection, no-op saves, session expiry, and both roles. Details are
-in `docs/RELEASE_REPORT.md`.
+volume is healthy, a fresh Windows clone with `core.autocrlf=true` built and ran
+healthy, a live concurrent status race produced exactly one `200` and one `409`,
+and 19/19 Playwright hardening checks passed for partial saves, stale-page
+protection, no-op saves, session expiry, and both roles. Details are in
+`docs/RELEASE_REPORT.md`.
 
 ## 12. Handoff
 

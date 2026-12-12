@@ -25,13 +25,24 @@ export function AppShell() {
           </span>
           {status === 'authenticated' && user && (
             <>
-              <nav aria-label="Primary">
+              <nav
+                aria-label="Primary"
+                className="flex flex-wrap items-center gap-x-5 gap-y-2"
+              >
                 <Link
                   className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 underline-offset-4 hover:text-slate-950 hover:underline"
                   to="/tickets"
                 >
                   Tickets
                 </Link>
+                {user.role === 'agent' && (
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-slate-700 underline-offset-4 hover:text-slate-950 hover:underline"
+                    to="/analytics"
+                  >
+                    Analytics
+                  </Link>
+                )}
               </nav>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
                 <span className="break-all text-sm text-slate-600">{user.name}</span>

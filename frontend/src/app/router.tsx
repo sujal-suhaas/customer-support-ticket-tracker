@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from './AppShell'
 import { DefaultRedirect, PublicOnlyRoute, RequireAuth, RequireRole } from '../auth/guards'
+import { AnalyticsPage } from '../pages/AnalyticsPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NewTicketPage } from '../pages/NewTicketPage'
 import { TicketDetailPage } from '../pages/TicketDetailPage'
@@ -45,6 +46,14 @@ export const router = createBrowserRouter([
           <RequireAuth>
             <TicketDetailPage />
           </RequireAuth>
+        ),
+      },
+      {
+        path: 'analytics',
+        element: (
+          <RequireRole role="agent">
+            <AnalyticsPage />
+          </RequireRole>
         ),
       },
       {

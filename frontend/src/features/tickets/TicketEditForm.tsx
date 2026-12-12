@@ -111,6 +111,7 @@ export function TicketEditForm({ ticket, userId }: TicketEditFormProps) {
     onSuccess: (updated) => {
       queryClient.setQueryData(['ticket', updated.id, userId], updated)
       void queryClient.invalidateQueries({ queryKey: ['tickets'] })
+      void queryClient.invalidateQueries({ queryKey: ['history', updated.id] })
       setValues(valuesFromTicket(updated))
       setFieldErrors({})
       setFormError(null)

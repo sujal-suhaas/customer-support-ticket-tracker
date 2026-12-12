@@ -2,19 +2,11 @@ import { Link } from 'react-router-dom'
 import type { TicketSummary } from '../../api/tickets'
 import { PriorityBadge } from '../../components/PriorityBadge'
 import { StatusBadge } from '../../components/StatusBadge'
-
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-})
+import { formatLocalDateTime } from '../../lib/dates'
 
 const headerClass =
   'whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600'
 const cellClass = 'px-4 py-3 align-top'
-
-function formatDate(value: string): string {
-  return dateFormatter.format(new Date(value))
-}
 
 interface TicketTableProps {
   tickets: TicketSummary[]
@@ -81,7 +73,7 @@ export function TicketTable({ tickets, showCustomer }: TicketTableProps) {
                 {ticket.category}
               </td>
               <td className={`${cellClass} whitespace-nowrap text-slate-600`}>
-                {formatDate(ticket.updated_at)}
+                {formatLocalDateTime(ticket.updated_at)}
               </td>
             </tr>
           ))}

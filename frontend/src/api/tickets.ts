@@ -38,6 +38,11 @@ export interface TicketSummary {
   updated_at: string
 }
 
+export interface TicketDetail extends TicketSummary {
+  description: string
+  created_by: UserRef
+}
+
 export interface TicketListResponse {
   items: TicketSummary[]
   total: number
@@ -73,6 +78,10 @@ export async function fetchTickets(
   const queryString = search.toString()
   const suffix = queryString ? `?${queryString}` : ''
   return apiRequest<TicketListResponse>(`/api/tickets${suffix}`, { signal })
+}
+
+export async function fetchTicket(id: number, signal?: AbortSignal): Promise<TicketDetail> {
+  return apiRequest<TicketDetail>(`/api/tickets/${id}`, { signal })
 }
 
 export async function fetchAgents(signal?: AbortSignal): Promise<AgentOption[]> {

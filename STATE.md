@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T12:01:32Z`
+Last updated: `2026-12-12T12:24:24Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **T10 (after T07/T09)**
-Active ticket: **T08 (codex-detail), T11 (codex-update)**
-Last completed ticket: **T09 (95cf542)**
+Next ready ticket: **T10, T13**
+Active ticket: **none**
+Last completed ticket: **T11 (42f6288)**
 
 ## 1. Rules for every agent
 
@@ -80,10 +80,10 @@ A solo agent may include the claim in the implementation commit instead.
 | T05 | Frontend auth | Frontend | `done` | T04 | codex-auth-ui | `be8b696` | Completed 2026-12-12T11:25:01Z. Build and 36/36 Playwright checks passed at 375px. |
 | T06 | Backend ticket read | Backend | `done` | T04 | codex-tickets | `6a63291` | Completed 2026-12-12T11:25:01Z. 26 read tests; 53 total pass. |
 | T07 | Frontend dashboard | Frontend | `done` | T06 | codex-dashboard | `e5a8ce9` | Completed 2026-12-12T12:00:46Z. Build and 375px agent/customer browser checks passed. |
-| T08 | Frontend detail read | Frontend | `in_progress` | T06, T07 | codex-detail | - | Started 2026-12-12T12:01:32Z |
+| T08 | Frontend detail read | Frontend | `done` | T06, T07 | codex-detail | `2034c35` | Completed 2026-12-12T12:24:24Z. Build and 375px detail/foreign-404 browser checks passed. |
 | T09 | Backend ticket create | Backend | `done` | T06 | codex-create | `95cf542` | Completed 2026-12-12T12:00:46Z. 36 create cases; 89 backend tests pass. |
 | T10 | Frontend ticket create | Frontend | `todo` | T09, T07 | - | - | - |
-| T11 | Backend update + history write | Backend | `in_progress` | T09 | codex-update | - | Started 2026-12-12T12:01:32Z |
+| T11 | Backend update + history write | Backend | `done` | T09 | codex-update | `42f6288` | Completed 2026-12-12T12:24:24Z. 66 update cases; 155 backend tests pass. |
 | T12 | Frontend edit + assign | Frontend | `todo` | T11, T08 | - | - | - |
 | T13 | Backend notes | Backend | `todo` | T11 | - | - | - |
 | T14 | Frontend notes | Frontend | `todo` | T13, T12 | - | - | - |
@@ -237,6 +237,8 @@ rewrite earlier rows.
 | 2026-12-12T12:00:46Z | codex-create | T09 | Atomic create, onboarding, and one-time password complete | `95cf542` |
 | 2026-12-12T12:01:32Z | codex-main | T08 | Claimed detail read in parallel | - |
 | 2026-12-12T12:01:32Z | codex-main | T11 | Claimed update/history backend in parallel | - |
+| 2026-12-12T12:24:24Z | codex-detail | T08 | Read-only detail and scoped 404 complete | `2034c35` |
+| 2026-12-12T12:24:24Z | codex-update | T11 | Update, transitions, and history writes complete | `42f6288` |
 
 ## 11. Handoff
 

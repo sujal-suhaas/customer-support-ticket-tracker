@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthProvider'
 import { DetailItem } from '../components/DetailItem'
 import { PriorityBadge } from '../components/PriorityBadge'
 import { StatusBadge } from '../components/StatusBadge'
+import { NotesPanel } from '../features/notes/NotesPanel'
 import { TicketEditForm } from '../features/tickets/TicketEditForm'
 import { formatLocalDateTime } from '../lib/dates'
 
@@ -99,6 +100,7 @@ export function TicketDetailPage() {
         <>
           <h1 className="sr-only">{ticket.title}</h1>
           <TicketEditForm key={ticket.id} ticket={ticket} userId={user.id} />
+          <NotesPanel ticketId={ticket.id} userId={user.id} />
         </>
       ) : (
         <CustomerTicketView ticket={ticket} />

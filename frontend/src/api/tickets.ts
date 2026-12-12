@@ -15,6 +15,14 @@ export type Priority = (typeof PRIORITIES)[number]
 export const CATEGORIES = ['Billing', 'Technical', 'Account', 'General'] as const
 export type Category = (typeof CATEGORIES)[number]
 
+export const STATUS_TRANSITIONS: Record<Status, readonly Status[]> = {
+  Open: ['In Progress'],
+  'In Progress': ['Awaiting Customer', 'Resolved'],
+  'Awaiting Customer': ['In Progress', 'Resolved'],
+  Resolved: ['Closed', 'In Progress'],
+  Closed: [],
+}
+
 export interface UserRef {
   id: number
   name: string
@@ -69,6 +77,15 @@ export interface CreateTicketInput {
   assignee_id?: number | null
 }
 
+export interface TicketUpdateInput {
+  title?: string
+  description?: string
+  priority?: Priority
+  category?: Category
+  assignee_id?: number | null
+  status?: Status
+}
+
 export interface CreateTicketResponse {
   ticket: TicketDetail
   temporary_password: string | null
@@ -102,6 +119,16 @@ export async function fetchTicket(id: number, signal?: AbortSignal): Promise<Tic
 export async function createTicket(input: CreateTicketInput): Promise<CreateTicketResponse> {
   return apiRequest<CreateTicketResponse>('/api/tickets', {
     method: 'POST',
+    body: JSON.stringify(input),
+  })
+}
+
+export async function updateTicket(
+  id: number,
+  input: TicketUpdateInput,
+): Promise<TicketDetail> {
+  return apiRequest<TicketDetail>(`/api/tickets/${id}`, {
+    method: 'PATCH',
     body: JSON.stringify(input),
   })
 }

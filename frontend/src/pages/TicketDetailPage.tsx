@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
 import { ApiError } from '../api/client'
-import { fetchTicket } from '../api/tickets'
+import { fetchTicket, type TicketDetail } from '../api/tickets'
 import { useAuth } from '../auth/AuthProvider'
+import { DetailItem } from '../components/DetailItem'
 import { PriorityBadge } from '../components/PriorityBadge'
 import { StatusBadge } from '../components/StatusBadge'
+import { TicketEditForm } from '../features/tickets/TicketEditForm'
 import { formatLocalDateTime } from '../lib/dates'
 
 function parseTicketId(value: string | undefined): number | null {
@@ -16,15 +17,6 @@ function parseTicketId(value: string | undefined): number | null {
   return Number.isSafeInteger(id) ? id : null
 }
 
-function DetailItem({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="text-xs font-semibold uppercase tracking-wide text-slate-600">{label}</dt>
-      <dd className="mt-1 break-words text-sm text-slate-900">{children}</dd>
-    </div>
-  )
-}
-
 function StatusLine({ message, isError = false }: { message: string; isError?: boolean }) {
   return (
     <p
@@ -33,6 +25,34 @@ function StatusLine({ message, isError = false }: { message: string; isError?: b
     >
       {message}
     </p>
+  )
+}
+
+function CustomerTicketView({ ticket }: { ticket: TicketDetail }) {
+  return (
+    <article className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
+      <h1 className="break-words text-2xl font-semibold tracking-tight">{ticket.title}</h1>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <StatusBadge status={ticket.status} />
+        <PriorityBadge priority={ticket.priority} />
+      </div>
+
+      <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
+        {ticket.description}
+      </p>
+
+      <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-200 pt-4 sm:grid-cols-2">
+        <DetailItem label="Category">{ticket.category}</DetailItem>
+        <DetailItem label="Assignee">{ticket.assignee?.name ?? 'Unassigned'}</DetailItem>
+        <DetailItem label="Created">
+          <time dateTime={ticket.created_at}>{formatLocalDateTime(ticket.created_at)}</time>
+        </DetailItem>
+        <DetailItem label="Updated">
+          <time dateTime={ticket.updated_at}>{formatLocalDateTime(ticket.updated_at)}</time>
+        </DetailItem>
+      </dl>
+    </article>
   )
 }
 
@@ -75,35 +95,14 @@ export function TicketDetailPage() {
 
   return (
     <div className="max-w-3xl">
-      <article className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
-        <h1 className="break-words text-2xl font-semibold tracking-tight">{ticket.title}</h1>
-
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <StatusBadge status={ticket.status} />
-          <PriorityBadge priority={ticket.priority} />
-        </div>
-
-        <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
-          {ticket.description}
-        </p>
-
-        <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-200 pt-4 sm:grid-cols-2">
-          <DetailItem label="Category">{ticket.category}</DetailItem>
-          <DetailItem label="Assignee">{ticket.assignee?.name ?? 'Unassigned'}</DetailItem>
-          {user.role === 'agent' && (
-            <DetailItem label="Customer">
-              <span className="block">{ticket.customer.name}</span>
-              <span className="block break-all text-slate-600">{ticket.customer.email}</span>
-            </DetailItem>
-          )}
-          <DetailItem label="Created">
-            <time dateTime={ticket.created_at}>{formatLocalDateTime(ticket.created_at)}</time>
-          </DetailItem>
-          <DetailItem label="Updated">
-            <time dateTime={ticket.updated_at}>{formatLocalDateTime(ticket.updated_at)}</time>
-          </DetailItem>
-        </dl>
-      </article>
+      {user.role === 'agent' ? (
+        <>
+          <h1 className="sr-only">{ticket.title}</h1>
+          <TicketEditForm key={ticket.id} ticket={ticket} userId={user.id} />
+        </>
+      ) : (
+        <CustomerTicketView ticket={ticket} />
+      )}
     </div>
   )
 }

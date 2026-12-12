@@ -22,15 +22,16 @@ docker compose up --build
 
 ## Demo logins
 
-Password for every demo account: `Demo1234!`
+| Email | Password | Name | Role |
+| --- | --- | --- | --- |
+| `agent1@example.com` | `Demo1234!` | Avery Agent | Agent |
+| `agent2@example.com` | `Demo1234!` | Blake Agent | Agent |
+| `customer1@example.com` | `Demo1234!` | Casey Customer | Customer |
+| `customer2@example.com` | `Demo1234!` | Drew Customer | Customer |
+| `customer3@example.com` | `Demo1234!` | Emery Customer | Customer |
 
-| Email | Name | Role |
-| --- | --- | --- |
-| `agent1@example.com` | Avery Agent | Agent |
-| `agent2@example.com` | Blake Agent | Agent |
-| `customer1@example.com` | Casey Customer | Customer |
-| `customer2@example.com` | Drew Customer | Customer |
-| `customer3@example.com` | Emery Customer | Customer |
+Customers created while adding a ticket receive a one-time temporary password.
+It is shown once and is not stored in this README.
 
 The seed creates 30 tickets: 10 per customer, 6 per status, all priorities and
 categories, 4 unassigned tickets, 6 notes, and history rows.

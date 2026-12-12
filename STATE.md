@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T14:12:20Z`
+Last updated: `2026-12-12T14:34:21Z`
 Plan: `PLAN.md` (version 1)
-Current phase: Release verification
-Next ready ticket: **None; T19 in progress**
-Active ticket: **T19 (codex-release)**
-Last completed ticket: **T18 (e756bf1)**
+Current phase: Complete
+Next ready ticket: **None**
+Active ticket: **none**
+Last completed ticket: **T19 (66e8898)**
 
 ## 1. Rules for every agent
 
@@ -91,7 +91,7 @@ A solo agent may include the claim in the implementation commit instead.
 | T16 | Frontend history | Frontend | `done` | T15, T12 | codex-history-ui | `24a4260` | Completed 2026-12-12T14:11:17Z. Build passed; 40/40 Playwright checks at 375px; no reference images. |
 | T17 | Backend analytics | Backend | `done` | T06, T04 | codex-analytics | `bf73aba` | Completed 2026-12-12T13:46:06Z. Agent-only counts, zero-fill order, 401/403 coverage; 200 backend tests pass. |
 | T18 | Frontend analytics | Frontend | `done` | T17, T05 | codex-analytics-ui | `e756bf1` | Completed 2026-12-12T14:11:17Z. Build passed; 55/55 Playwright checks at 375px; agent-only nav/route. |
-| T19 | Release and docs | Docs/verification | `in_progress` | T00-T18 | codex-release | - | Started 2026-12-12T14:12:20Z |
+| T19 | Release and docs | Docs/verification | `done` | T00-T18 | codex-release | `66e8898` | Completed 2026-12-12T14:34:21Z. Fresh-volume E2E, 200 tests, 53/53 API checks, 68/68 browser checks; README and report finalized. |
 
 ## 5. Commit map
 
@@ -256,24 +256,17 @@ rewrite earlier rows.
 | 2026-12-12T14:11:17Z | codex-history-ui | T16 | History panel complete; build and 40/40 browser checks pass | `24a4260` |
 | 2026-12-12T14:11:17Z | codex-analytics-ui | T18 | Analytics page complete; build and 55/55 browser checks pass | `e756bf1` |
 | 2026-12-12T14:12:20Z | Codex | T19 | Claimed release verification and docs | - |
+| 2026-12-12T14:34:21Z | codex-release | T19 | Release verification complete; fresh volume, persistence, 53/53 API and 68/68 browser checks pass | `66e8898` |
 
 ## 11. Handoff
 
-Start with T00. After T00 is `done`, T01 and T02 become `ready`. T03 waits for
-both T02 and the relevant T00 foundation. Do not skip T01: every later backend
-ticket depends on its schema and seed.
+All tickets T00-T19 are `done`. Do not start feature work without a new ticket.
+Run `docker compose up --build`, open `http://localhost:8000`, and see
+`README.md` and `docs/RELEASE_REPORT.md` for the final state.
 
-If you are a fresh agent:
-
-1. Read this file.
-2. Read your ticket in `PLAN.md`.
-3. Read the listed specs.
-4. Claim the row.
-5. Build, test, commit, and update the row.
-
-If a ticket is already `in_progress` under another owner, do not touch it. Choose
-another `ready` ticket only if the user approved parallel work; otherwise stop
-and report the conflict.
+Fresh-agent rules still apply: read this file and the relevant specs, claim a new
+ticket if one is added, test it, and commit locally only. No remote exists and
+nothing was pushed.
 
 
 

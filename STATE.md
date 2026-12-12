@@ -4,12 +4,13 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T17:13:27Z`
+Last updated: `2026-12-12T17:53:00Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Complete
 Next ready ticket: **None**
 Active ticket: **none**
 Last completed ticket: **T19 (66e8898)**
+Post-review hardening: **complete (`f7197dc`)**
 
 ## 1. Rules for every agent
 
@@ -261,8 +262,35 @@ rewrite earlier rows.
 | 2026-12-12T17:08:03Z | Codex | - | Listed demo passwords, created private GitHub repository, and pushed `master` | `34b1542` |
 | 2026-12-12T17:08:03Z | Codex | - | Corrected README and release report to reflect the published repository | `dc33bbd` |
 | 2026-12-12T17:13:27Z | Codex | - | Renamed the repo to customer-support-ticket-tracker, made it public, and updated docs | `5f3f1c5` |
+| 2026-12-12T17:52:00Z | Codex | - | Post-review: fixed CRLF scripts, concurrent and stale updates, README test setup, accent search, input bounds, session expiry, compose env, and Alembic metadata | `f7197dc` |
+| 2026-12-12T17:53:00Z | Codex | - | Verified 210 backend tests, 19/19 hardening browser checks, live status race (one 200, one 409), and fresh-volume Docker startup | `f7197dc` |
 
-## 11. Handoff
+## 11. Post-review hardening (2026-12-12)
+
+A submission review found four blocking problems and five smaller issues, all
+fixed in `f7197dc`:
+
+- `.gitattributes` forces LF for shell scripts, so a Windows clone with
+  `core.autocrlf=true` can run `backend/entrypoint.sh`.
+- Status updates use a conditional `UPDATE ... WHERE status = expected_status`;
+  stale writers get `409` and write no history.
+- The edit form sends only changed fields, so an old page cannot silently undo
+  another agent's priority or assignee change.
+- README test steps use `requirements-dev.txt` and work on Windows, macOS, and
+  Linux; frontend uses `npm install` for npm 10+.
+- Search normalizes accents, so `Émile` matches `emile` and `ÉMILE`.
+- Page and ID inputs are bounded and return `422` instead of server errors.
+- Expired sessions dispatch `session-expired` and redirect to `/login`.
+- Compose forwards `SECRET_KEY` and `SEED_DEMO_DATA`.
+- Alembic imports all models for autogenerate.
+
+Evidence: 210 backend tests pass, the frontend build passes, a fresh Docker
+volume is healthy, a live concurrent status race produced exactly one `200` and
+one `409`, and 19/19 Playwright hardening checks passed for partial saves,
+stale-page protection, no-op saves, session expiry, and both roles. Details are
+in `docs/RELEASE_REPORT.md`.
+
+## 12. Handoff
 
 All tickets T00-T19 are `done`. Do not start feature work without a new ticket.
 Run `docker compose up --build`, open `http://localhost:8000`, and see

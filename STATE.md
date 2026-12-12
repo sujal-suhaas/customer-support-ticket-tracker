@@ -4,11 +4,11 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T10:59:07Z`
+Last updated: `2026-12-12T10:59:52Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Data and frontend foundation
-Next ready ticket: **T04**
-Active ticket: **none**
+Next ready ticket: **T05 and T06 (after T04)**
+Active ticket: **T04 (codex-main)**
 Last completed ticket: **T03 (6d1126f)**
 
 ## 1. Rules for every agent
@@ -76,7 +76,7 @@ A solo agent may include the claim in the implementation commit instead.
 | T01 | Data model and seed | Backend | `done` | T00 | codex-db | `cce96a8` | Completed 2026-12-12T10:37:46Z. 19 tests pass; migration, seed counts, idempotence, and triggers verified. |
 | T02 | Frontend scaffold | Frontend | `done` | T00 | codex-ui | `aaff925` | Completed 2026-12-12T10:40:55Z. Build and 375px browser check passed. No reference images; used docs/UI.md. |
 | T03 | Static integration | Infra/backend | `done` | T00, T02 | codex-main | `6d1126f` | Completed 2026-12-12T10:59:07Z. Docker serves SPA and deep routes; `/api/nope` JSON 404; non-root one worker. |
-| T04 | Backend auth | Backend | `todo` | T01, T03 | - | - | - |
+| T04 | Backend auth | Backend | `in_progress` | T01, T03 | codex-main | - | Started 2026-12-12T10:59:52Z |
 | T05 | Frontend auth | Frontend | `todo` | T04 | - | - | - |
 | T06 | Backend ticket read | Backend | `todo` | T04 | - | - | - |
 | T07 | Frontend dashboard | Frontend | `todo` | T06 | - | - | - |
@@ -225,6 +225,7 @@ rewrite earlier rows.
 | 2026-12-12T10:40:55Z | codex-ui | T02 | Frontend shell built; 375px Playwright smoke check passed; no reference images present | `aaff925` |
 | 2026-12-12T10:41:42Z | codex-main | T03 | Claimed static integration | - |
 | 2026-12-12T10:59:07Z | codex-main | T03 | Single-container SPA serving verified with Docker | `6d1126f` |
+| 2026-12-12T10:59:52Z | codex-main | T04 | Claimed backend authentication | - |
 
 ## 11. Handoff
 

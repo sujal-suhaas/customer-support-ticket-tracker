@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T13:05:27Z`
+Last updated: `2026-12-12T13:27:33Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **T14 and T17 (after T12/T15)**
-Active ticket: **T12 (codex-edit-ui), T15 (codex-history)**
-Last completed ticket: **T10 (75aa150)**
+Next ready ticket: **None; T14 and T17 in progress**
+Active ticket: **T14 (codex-notes-ui), T17 (codex-analytics)**
+Last completed ticket: **T15 (787220f)**
 
 ## 1. Rules for every agent
 
@@ -84,12 +84,12 @@ A solo agent may include the claim in the implementation commit instead.
 | T09 | Backend ticket create | Backend | `done` | T06 | codex-create | `95cf542` | Completed 2026-12-12T12:00:46Z. 36 create cases; 89 backend tests pass. |
 | T10 | Frontend ticket create | Frontend | `done` | T09, T07 | codex-create-ui | `75aa150` | Completed 2026-12-12T13:03:00Z. Build and 53/53 browser checks passed. |
 | T11 | Backend update + history write | Backend | `done` | T09 | codex-update | `42f6288` | Completed 2026-12-12T12:24:24Z. 66 update cases; 155 backend tests pass. |
-| T12 | Frontend edit + assign | Frontend | `in_progress` | T11, T08 | codex-edit-ui | - | Started 2026-12-12T13:05:27Z |
+| T12 | Frontend edit + assign | Frontend | `done` | T11, T08 | codex-edit-ui | `050521f` | Completed 2026-12-12T13:27:33Z. Build passed; 52/52 Playwright checks passed at 375px. |
 | T13 | Backend notes | Backend | `done` | T11 | codex-notes | `eeee383` | Completed 2026-12-12T13:03:00Z. 19 notes tests; 174 backend tests pass. |
-| T14 | Frontend notes | Frontend | `todo` | T13, T12 | - | - | - |
-| T15 | Backend history read | Backend | `in_progress` | T11 | codex-history | - | Started 2026-12-12T13:05:27Z |
+| T14 | Frontend notes | Frontend | `in_progress` | T13, T12 | codex-notes-ui | - | Started 2026-12-12T13:27:33Z |
+| T15 | Backend history read | Backend | `done` | T11 | codex-history | `787220f` | Completed 2026-12-12T13:27:33Z. 192 backend tests pass. |
 | T16 | Frontend history | Frontend | `todo` | T15, T12 | - | - | - |
-| T17 | Backend analytics | Backend | `todo` | T06, T04 | - | - | - |
+| T17 | Backend analytics | Backend | `in_progress` | T06, T04 | codex-analytics | - | Started 2026-12-12T13:27:33Z |
 | T18 | Frontend analytics | Frontend | `todo` | T17, T05 | - | - | - |
 | T19 | Release and docs | Docs/verification | `todo` | T00-T18 | - | - | - |
 
@@ -245,6 +245,10 @@ rewrite earlier rows.
 | 2026-12-12T13:03:00Z | codex-notes | T13 | Agent-only notes endpoints complete | `eeee383` |
 | 2026-12-12T13:05:27Z | codex-main | T12 | Claimed edit UI in parallel | - |
 | 2026-12-12T13:05:27Z | codex-main | T15 | Claimed history read in parallel | - |
+| 2026-12-12T13:27:33Z | codex-edit-ui | T12 | Edit form, assignment, and status transitions complete; build and 52/52 browser checks pass | `050521f` |
+| 2026-12-12T13:27:33Z | codex-history | T15 | Agent-only history read complete; 192 backend tests pass | `787220f` |
+| 2026-12-12T13:27:33Z | Codex | T14 | Claimed notes UI in parallel | - |
+| 2026-12-12T13:27:33Z | Codex | T17 | Claimed analytics backend in parallel | - |
 
 ## 11. Handoff
 

@@ -4,7 +4,7 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T17:08:03Z`
+Last updated: `2026-12-12T17:13:27Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Complete
 Next ready ticket: **None**
@@ -173,8 +173,9 @@ tickets that touch the same migration, shared component, or API area in parallel
 - **Docker/browser availability:** not assumed. T19 must record what actually
   ran and mark anything unverified.
 - **Repository publishing:** the user explicitly requested a push on
-  2026-12-12. `origin` is `https://github.com/sujal-suhaas/eb1aexperts-assessment`
-  and `master` tracks `origin/master`. The repository is currently private.
+  2026-12-12. `origin` is
+  `https://github.com/sujal-suhaas/customer-support-ticket-tracker` and `master`
+  tracks `origin/master`. The repository is public.
 - **Schema ownership:** T01 owns the schema, migration, triggers, and seed. Later
   tickets must not add tables or migrations unless a new ticket is created for a
   real defect.
@@ -259,6 +260,7 @@ rewrite earlier rows.
 | 2026-12-12T14:34:21Z | codex-release | T19 | Release verification complete; fresh volume, persistence, 53/53 API and 68/68 browser checks pass | `66e8898` |
 | 2026-12-12T17:08:03Z | Codex | - | Listed demo passwords, created private GitHub repository, and pushed `master` | `34b1542` |
 | 2026-12-12T17:08:03Z | Codex | - | Corrected README and release report to reflect the published repository | `dc33bbd` |
+| 2026-12-12T17:13:27Z | Codex | - | Renamed the repo to customer-support-ticket-tracker, made it public, and updated docs | `5f3f1c5` |
 
 ## 11. Handoff
 

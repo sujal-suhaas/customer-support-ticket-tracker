@@ -4,11 +4,11 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T10:40:55Z`
+Last updated: `2026-12-12T10:41:42Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Data and frontend foundation
-Next ready ticket: **T03**
-Active ticket: **none**
+Next ready ticket: **T04 (after T03)**
+Active ticket: **T03 (codex-main)**
 Last completed ticket: **T02 (aaff925)**
 
 ## 1. Rules for every agent
@@ -75,7 +75,7 @@ A solo agent may include the claim in the implementation commit instead.
 | T00 | Backend scaffold | Backend | `done` | None | codex-main | `a75582f` | Completed 2026-12-12T10:25:19Z. Health, tests, non-root container, persistent secret, and JSON 404 verified. |
 | T01 | Data model and seed | Backend | `done` | T00 | codex-db | `cce96a8` | Completed 2026-12-12T10:37:46Z. 19 tests pass; migration, seed counts, idempotence, and triggers verified. |
 | T02 | Frontend scaffold | Frontend | `done` | T00 | codex-ui | `aaff925` | Completed 2026-12-12T10:40:55Z. Build and 375px browser check passed. No reference images; used docs/UI.md. |
-| T03 | Static integration | Infra/backend | `todo` | T00, T02 | - | - | - |
+| T03 | Static integration | Infra/backend | `in_progress` | T00, T02 | codex-main | - | Started 2026-12-12T10:41:42Z |
 | T04 | Backend auth | Backend | `todo` | T01, T03 | - | - | - |
 | T05 | Frontend auth | Frontend | `todo` | T04 | - | - | - |
 | T06 | Backend ticket read | Backend | `todo` | T04 | - | - | - |
@@ -223,6 +223,7 @@ rewrite earlier rows.
 | 2026-12-12T10:29:56Z | Codex | T02 | Claimed for parallel frontend work | - |
 | 2026-12-12T10:37:46Z | codex-db | T01 | Schema, migration, seed, and data tests complete; 19 passed | `cce96a8` |
 | 2026-12-12T10:40:55Z | codex-ui | T02 | Frontend shell built; 375px Playwright smoke check passed; no reference images present | `aaff925` |
+| 2026-12-12T10:41:42Z | codex-main | T03 | Claimed static integration | - |
 
 ## 11. Handoff
 

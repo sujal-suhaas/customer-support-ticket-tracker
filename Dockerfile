@@ -1,3 +1,11 @@
+FROM node:26-slim AS frontend-builder
+
+WORKDIR /frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
 FROM python:3.12-slim AS builder
 
 WORKDIR /build
@@ -16,6 +24,7 @@ RUN groupadd --system app && useradd --system --gid app --home-dir /app --shell 
 WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY backend/ /app/
+COPY --from=frontend-builder /frontend/dist /app/static
 RUN chmod +x /app/entrypoint.sh && mkdir -p /data && chown -R app:app /app /data
 
 USER app

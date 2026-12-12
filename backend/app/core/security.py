@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -21,6 +22,13 @@ def verify_password(password_hash: str, password: str) -> bool:
         return _hasher.verify(password_hash, password)
     except (VerifyMismatchError, VerificationError, InvalidHashError):
         return False
+
+
+TEMPORARY_PASSWORD_LENGTH = 16
+
+
+def generate_temporary_password() -> str:
+    return secrets.token_urlsafe(12)
 
 
 def create_session_token(

@@ -1,8 +1,28 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StringConstraints,
+    field_validator,
+)
+
+_MAX_SQLITE_INTEGER = 2**63 - 1
+
+TicketTitle = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)
+]
+TicketDescription = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10_000)
+]
+CustomerName = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)]
+TicketPriority = Literal["Low", "Medium", "High", "Urgent"]
+TicketCategory = Literal["Billing", "Technical", "Account", "General"]
 
 
 class CustomerRef(BaseModel):
@@ -44,6 +64,28 @@ class TicketListResponse(BaseModel):
     total: int
     page: int
     page_size: int
+
+
+class TicketCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    title: TicketTitle
+    description: TicketDescription
+    customer_name: CustomerName | None = None
+    customer_email: EmailStr
+    priority: TicketPriority
+    category: TicketCategory
+    assignee_id: Annotated[int, Field(ge=1, le=_MAX_SQLITE_INTEGER)] | None = None
+
+    @field_validator("customer_email", mode="before")
+    @classmethod
+    def normalize_email(cls, value: object) -> str:
+        return str(value).strip().lower()
+
+
+class TicketCreateResponse(BaseModel):
+    ticket: TicketDetail
+    temporary_password: str | None
 
 
 class AgentOption(BaseModel):

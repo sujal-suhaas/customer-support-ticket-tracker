@@ -5,10 +5,16 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Path, Query
 from sqlalchemy.orm import Session
 
-from app.core.auth import get_current_user
+from app.core.auth import get_current_user, require_agent
 from app.db import get_db
 from app.models import User
-from app.schemas.tickets import TicketDetail, TicketListResponse, TicketSummary
+from app.schemas.tickets import (
+    TicketCreateRequest,
+    TicketCreateResponse,
+    TicketDetail,
+    TicketListResponse,
+    TicketSummary,
+)
 from app.services.tickets import TicketService
 
 router = APIRouter(prefix="/tickets", tags=["tickets"])
@@ -56,3 +62,16 @@ def get_ticket(
 ) -> TicketDetail:
     ticket = TicketService(db).get_ticket(user, ticket_id)
     return TicketDetail.model_validate(ticket)
+
+
+@router.post("", status_code=201, response_model=TicketCreateResponse)
+def create_ticket(
+    payload: TicketCreateRequest,
+    user: User = Depends(require_agent),
+    db: Session = Depends(get_db),
+) -> TicketCreateResponse:
+    result = TicketService(db).create_ticket(user, payload)
+    return TicketCreateResponse(
+        ticket=TicketDetail.model_validate(result.ticket),
+        temporary_password=result.temporary_password,
+    )

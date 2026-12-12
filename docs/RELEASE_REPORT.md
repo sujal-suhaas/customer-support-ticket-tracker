@@ -58,12 +58,13 @@ The `Loading…`, `Loading notes…`, `Loading history…`, and
 | Bonus: pagination | Pass | Server-side page size 10, page 1..N checks |
 | Tech stack | Pass | FastAPI, SQLAlchemy, Pydantic, Alembic, React, TypeScript, Vite, Tailwind |
 | README: setup/run, design decisions, improvements | Pass | `README.md` |
-| Submission: GitHub repo link | Pass | Published at `https://github.com/sujal-suhaas/eb1aexperts-assessment` on `master`; repository is currently private |
+| Submission: GitHub repo link | Pass | Published at `https://github.com/sujal-suhaas/customer-support-ticket-tracker` on `master`; repository is public |
 
 ## 3. Limitations and deviations
 
-- **Repository visibility:** the repository was created private when the user
-  requested the push. Make it public if reviewers need anonymous access.
+- **Repository name:** GitHub does not allow spaces in repository names, so
+  "Customer Support Ticket Tracker" is published as
+  `customer-support-ticket-tracker`.
 - SQLite runs with one worker by design. Search uses `LIKE '%q%'`, which is
   adequate for the demo scale but not indexed substring search.
 - Temporary passwords are shown once; there is no email delivery or reset flow.

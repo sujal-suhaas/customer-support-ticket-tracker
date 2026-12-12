@@ -118,8 +118,5 @@ time.
 ## Repository
 
 Published at
-[github.com/sujal-suhaas/eb1aexperts-assessment](https://github.com/sujal-suhaas/eb1aexperts-assessment)
-on `master`. The repository was created private when the push was requested.
-Change its visibility in GitHub settings, or run
-`gh repo edit sujal-suhaas/eb1aexperts-assessment --visibility public`, if
-reviewers need anonymous access.
+[github.com/sujal-suhaas/customer-support-ticket-tracker](https://github.com/sujal-suhaas/customer-support-ticket-tracker)
+on `master`. The repository is public.

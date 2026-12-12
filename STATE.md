@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T12:25:56Z`
+Last updated: `2026-12-12T13:03:00Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **T12 and T15 (after T13/T10)**
-Active ticket: **T10 (codex-create-ui), T13 (codex-notes)**
-Last completed ticket: **T11 (42f6288)**
+Next ready ticket: **T12, T15**
+Active ticket: **none**
+Last completed ticket: **T10 (75aa150)**
 
 ## 1. Rules for every agent
 
@@ -82,10 +82,10 @@ A solo agent may include the claim in the implementation commit instead.
 | T07 | Frontend dashboard | Frontend | `done` | T06 | codex-dashboard | `e5a8ce9` | Completed 2026-12-12T12:00:46Z. Build and 375px agent/customer browser checks passed. |
 | T08 | Frontend detail read | Frontend | `done` | T06, T07 | codex-detail | `2034c35` | Completed 2026-12-12T12:24:24Z. Build and 375px detail/foreign-404 browser checks passed. |
 | T09 | Backend ticket create | Backend | `done` | T06 | codex-create | `95cf542` | Completed 2026-12-12T12:00:46Z. 36 create cases; 89 backend tests pass. |
-| T10 | Frontend ticket create | Frontend | `in_progress` | T09, T07 | codex-create-ui | - | Started 2026-12-12T12:25:56Z |
+| T10 | Frontend ticket create | Frontend | `done` | T09, T07 | codex-create-ui | `75aa150` | Completed 2026-12-12T13:03:00Z. Build and 53/53 browser checks passed. |
 | T11 | Backend update + history write | Backend | `done` | T09 | codex-update | `42f6288` | Completed 2026-12-12T12:24:24Z. 66 update cases; 155 backend tests pass. |
 | T12 | Frontend edit + assign | Frontend | `todo` | T11, T08 | - | - | - |
-| T13 | Backend notes | Backend | `in_progress` | T11 | codex-notes | - | Started 2026-12-12T12:25:56Z |
+| T13 | Backend notes | Backend | `done` | T11 | codex-notes | `eeee383` | Completed 2026-12-12T13:03:00Z. 19 notes tests; 174 backend tests pass. |
 | T14 | Frontend notes | Frontend | `todo` | T13, T12 | - | - | - |
 | T15 | Backend history read | Backend | `todo` | T11 | - | - | - |
 | T16 | Frontend history | Frontend | `todo` | T15, T12 | - | - | - |
@@ -241,6 +241,8 @@ rewrite earlier rows.
 | 2026-12-12T12:24:24Z | codex-update | T11 | Update, transitions, and history writes complete | `42f6288` |
 | 2026-12-12T12:25:56Z | codex-main | T10 | Claimed create UI in parallel | - |
 | 2026-12-12T12:25:56Z | codex-main | T13 | Claimed notes backend in parallel | - |
+| 2026-12-12T13:03:00Z | codex-create-ui | T10 | Create form and one-time password panel complete | `75aa150` |
+| 2026-12-12T13:03:00Z | codex-notes | T13 | Agent-only notes endpoints complete | `eeee383` |
 
 ## 11. Handoff
 

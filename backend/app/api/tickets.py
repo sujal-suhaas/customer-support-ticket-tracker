@@ -14,6 +14,7 @@ from app.schemas.tickets import (
     TicketDetail,
     TicketListResponse,
     TicketSummary,
+    TicketUpdateRequest,
 )
 from app.services.tickets import TicketService
 
@@ -61,6 +62,17 @@ def get_ticket(
     db: Session = Depends(get_db),
 ) -> TicketDetail:
     ticket = TicketService(db).get_ticket(user, ticket_id)
+    return TicketDetail.model_validate(ticket)
+
+
+@router.patch("/{ticket_id}", response_model=TicketDetail)
+def update_ticket(
+    ticket_id: Annotated[int, Path(ge=1)],
+    payload: TicketUpdateRequest,
+    user: User = Depends(require_agent),
+    db: Session = Depends(get_db),
+) -> TicketDetail:
+    ticket = TicketService(db).update_ticket(user, ticket_id, payload)
     return TicketDetail.model_validate(ticket)
 
 

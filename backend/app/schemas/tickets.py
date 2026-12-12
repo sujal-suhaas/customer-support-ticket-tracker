@@ -10,6 +10,7 @@ from pydantic import (
     Field,
     StringConstraints,
     field_validator,
+    model_validator,
 )
 
 _MAX_SQLITE_INTEGER = 2**63 - 1
@@ -23,6 +24,7 @@ TicketDescription = Annotated[
 CustomerName = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)]
 TicketPriority = Literal["Low", "Medium", "High", "Urgent"]
 TicketCategory = Literal["Billing", "Technical", "Account", "General"]
+TicketStatus = Literal["Open", "In Progress", "Awaiting Customer", "Resolved", "Closed"]
 
 
 class CustomerRef(BaseModel):
@@ -86,6 +88,30 @@ class TicketCreateRequest(BaseModel):
 class TicketCreateResponse(BaseModel):
     ticket: TicketDetail
     temporary_password: str | None
+
+
+class TicketUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    title: TicketTitle | None = None
+    description: TicketDescription | None = None
+    priority: TicketPriority | None = None
+    category: TicketCategory | None = None
+    assignee_id: Annotated[int, Field(ge=1, le=_MAX_SQLITE_INTEGER)] | None = None
+    status: TicketStatus | None = None
+
+    @field_validator("title", "description", "priority", "category", "status")
+    @classmethod
+    def reject_explicit_null(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("Field cannot be null.")
+        return value
+
+    @model_validator(mode="after")
+    def require_at_least_one_field(self) -> TicketUpdateRequest:
+        if not self.model_fields_set:
+            raise ValueError("At least one field must be supplied.")
+        return self
 
 
 class AgentOption(BaseModel):

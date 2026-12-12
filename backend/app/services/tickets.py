@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session, joinedload
 from app.core.errors import AppError
 from app.core.security import generate_temporary_password, hash_password
 from app.core.time import utc_now
-from app.models import Ticket, User
-from app.schemas.tickets import TicketCreateRequest
+from app.models import Ticket, TicketHistory, User
+from app.models.constants import STATUS_TRANSITIONS
+from app.schemas.tickets import TicketCreateRequest, TicketUpdateRequest
 from app.services.auth import normalize_email
 
 _POSITIVE_INTEGER = re.compile(r"[0-9]+")
@@ -144,6 +145,135 @@ class TicketService:
         if ticket is None:
             raise AppError(404, "not_found", "Ticket not found")
         return ticket
+
+    def update_ticket(
+        self, agent: User, ticket_id: int, data: TicketUpdateRequest
+    ) -> Ticket:
+        ticket = self._get_ticket_for_update(ticket_id)
+        supplied = data.model_fields_set
+        new_assignee = self._validated_assignee(ticket, data, supplied)
+        new_status = self._validated_status(ticket, data, supplied)
+
+        now = utc_now()
+        history: list[TicketHistory] = []
+        changed = False
+
+        if "title" in supplied and data.title is not None and data.title != ticket.title:
+            ticket.title = data.title
+            changed = True
+        if (
+            "description" in supplied
+            and data.description is not None
+            and data.description != ticket.description
+        ):
+            ticket.description = data.description
+            changed = True
+        if "status" in supplied and new_status != ticket.status:
+            history.append(
+                TicketHistory(
+                    ticket_id=ticket.id,
+                    changed_by=agent,
+                    field="status",
+                    old_value=ticket.status,
+                    new_value=new_status,
+                    changed_at=now,
+                )
+            )
+            ticket.status = new_status
+            changed = True
+        if (
+            "priority" in supplied
+            and data.priority is not None
+            and data.priority != ticket.priority
+        ):
+            history.append(
+                TicketHistory(
+                    ticket_id=ticket.id,
+                    changed_by=agent,
+                    field="priority",
+                    old_value=ticket.priority,
+                    new_value=data.priority,
+                    changed_at=now,
+                )
+            )
+            ticket.priority = data.priority
+            changed = True
+        if (
+            "category" in supplied
+            and data.category is not None
+            and data.category != ticket.category
+        ):
+            history.append(
+                TicketHistory(
+                    ticket_id=ticket.id,
+                    changed_by=agent,
+                    field="category",
+                    old_value=ticket.category,
+                    new_value=data.category,
+                    changed_at=now,
+                )
+            )
+            ticket.category = data.category
+            changed = True
+        if "assignee_id" in supplied and ticket.assignee_id != (
+            new_assignee.id if new_assignee is not None else None
+        ):
+            history.append(
+                TicketHistory(
+                    ticket_id=ticket.id,
+                    changed_by=agent,
+                    field="assignee",
+                    old_value=ticket.assignee.name if ticket.assignee is not None else None,
+                    new_value=new_assignee.name if new_assignee is not None else None,
+                    changed_at=now,
+                )
+            )
+            ticket.assignee = new_assignee
+            changed = True
+
+        if not changed:
+            return ticket
+
+        ticket.updated_at = now
+        self.db.add_all(history)
+        try:
+            self.db.commit()
+        except Exception:
+            self.db.rollback()
+            raise
+        return ticket
+
+    def _get_ticket_for_update(self, ticket_id: int) -> Ticket:
+        ticket = self.db.scalar(
+            select(Ticket)
+            .options(
+                joinedload(Ticket.customer),
+                joinedload(Ticket.assignee),
+                joinedload(Ticket.created_by),
+            )
+            .where(Ticket.id == ticket_id)
+        )
+        if ticket is None:
+            raise AppError(404, "not_found", "Ticket not found")
+        return ticket
+
+    def _validated_assignee(
+        self, ticket: Ticket, data: TicketUpdateRequest, supplied: set[str]
+    ) -> User | None:
+        if "assignee_id" not in supplied:
+            return ticket.assignee
+        return self._resolve_assignee(data.assignee_id)
+
+    def _validated_status(
+        self, ticket: Ticket, data: TicketUpdateRequest, supplied: set[str]
+    ) -> str:
+        if "status" not in supplied:
+            return ticket.status
+        if data.status is None or data.status == ticket.status:
+            return ticket.status
+        if data.status not in STATUS_TRANSITIONS.get(ticket.status, ()):
+            raise AppError(409, "invalid_transition", "Invalid status transition")
+        return data.status
 
     def list_agents(self) -> list[User]:
         statement = (

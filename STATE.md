@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T11:26:57Z`
+Last updated: `2026-12-12T12:00:46Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **T08 (after T06/T07)**
-Active ticket: **T07 (codex-dashboard), T09 (codex-create)**
-Last completed ticket: **T05 (be8b696)**
+Next ready ticket: **T08, T11**
+Active ticket: **none**
+Last completed ticket: **T09 (95cf542)**
 
 ## 1. Rules for every agent
 
@@ -79,9 +79,9 @@ A solo agent may include the claim in the implementation commit instead.
 | T04 | Backend auth | Backend | `done` | T01, T03 | codex-main | `5ac772f` | Completed 2026-12-12T11:02:17Z. Login cookie, me, logout, expiry, tamper, and role gate tests pass. |
 | T05 | Frontend auth | Frontend | `done` | T04 | codex-auth-ui | `be8b696` | Completed 2026-12-12T11:25:01Z. Build and 36/36 Playwright checks passed at 375px. |
 | T06 | Backend ticket read | Backend | `done` | T04 | codex-tickets | `6a63291` | Completed 2026-12-12T11:25:01Z. 26 read tests; 53 total pass. |
-| T07 | Frontend dashboard | Frontend | `in_progress` | T06 | codex-dashboard | - | Started 2026-12-12T11:26:57Z |
+| T07 | Frontend dashboard | Frontend | `done` | T06 | codex-dashboard | `e5a8ce9` | Completed 2026-12-12T12:00:46Z. Build and 375px agent/customer browser checks passed. |
 | T08 | Frontend detail read | Frontend | `todo` | T06, T07 | - | - | - |
-| T09 | Backend ticket create | Backend | `in_progress` | T06 | codex-create | - | Started 2026-12-12T11:26:57Z |
+| T09 | Backend ticket create | Backend | `done` | T06 | codex-create | `95cf542` | Completed 2026-12-12T12:00:46Z. 36 create cases; 89 backend tests pass. |
 | T10 | Frontend ticket create | Frontend | `todo` | T09, T07 | - | - | - |
 | T11 | Backend update + history write | Backend | `todo` | T09 | - | - | - |
 | T12 | Frontend edit + assign | Frontend | `todo` | T11, T08 | - | - | - |
@@ -233,6 +233,8 @@ rewrite earlier rows.
 | 2026-12-12T11:25:01Z | codex-tickets | T06 | Scoped read APIs, filters, pagination, and agent choices complete | `6a63291` |
 | 2026-12-12T11:26:57Z | codex-main | T07 | Claimed dashboard in parallel | - |
 | 2026-12-12T11:26:57Z | codex-main | T09 | Claimed ticket create in parallel | - |
+| 2026-12-12T12:00:46Z | codex-dashboard | T07 | Dashboard filters, table, badges, and pagination complete | `e5a8ce9` |
+| 2026-12-12T12:00:46Z | codex-create | T09 | Atomic create, onboarding, and one-time password complete | `95cf542` |
 
 ## 11. Handoff
 

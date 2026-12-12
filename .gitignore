@@ -1,0 +1,15 @@
+﻿.env
+*.db
+*.sqlite*
+data/
+node_modules/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.DS_Store
+Full_Stack_Intern_Assignment.pdf
+playwright-report/
+test-results/

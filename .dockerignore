@@ -1,0 +1,12 @@
+﻿.git
+.gitignore
+.env
+backend/.venv
+**/__pycache__
+**/.pytest_cache
+backend/tests
+frontend/node_modules
+frontend/dist
+playwright-report
+test-results
+Full_Stack_Intern_Assignment.pdf

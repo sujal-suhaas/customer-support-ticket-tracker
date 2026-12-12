@@ -1,0 +1,243 @@
+﻿# State Ledger
+
+> **READ THIS FIRST.** This is the live tracker for every agent working on this
+> repository, including agents in separate chat sessions. Read it before
+> opening `PLAN.md` or any code. Update it before and after every ticket.
+
+Last updated: `2026-12-12T10:10:19Z`
+Plan: `PLAN.md` (version 1)
+Current phase: Foundation
+Next ready ticket: **T00**
+Active ticket: **T00 (codex-main)**
+Last completed ticket: **none**
+
+## 1. Rules for every agent
+
+1. Read this file completely, then read your ticket in `PLAN.md`.
+2. Read every spec file listed for your ticket in the reading map below.
+3. Confirm every blocker is `done`. If not, stop and do not code.
+4. Claim the ticket by setting `Status` to `in_progress`, filling `Owner`, and
+   setting `Started (UTC)`. Use a unique agent/session handle.
+5. Work only inside the ticket scope. Do not implement future tickets.
+6. Run the ticket's acceptance checks. Do not mark a ticket `done` without them.
+7. Commit with the exact message in the commit map. Include the `STATE.md`
+   update in the same commit when possible.
+8. Set `Status` to `done`, fill `Completed (UTC)` and `Commit`, and add a short
+   note. If a separate ledger commit is needed, use
+   `chore(state): complete TXX`.
+9. If blocked, set `Status` to `blocked`, write the reason and what you tried in
+   `Notes`, and do not commit unfinished feature code.
+10. Do not create a remote and do not push. Commit locally only.
+11. Do not edit a completed ticket's implementation outside a new ticket or a
+    documented fix. Append ledger notes instead of rewriting history.
+12. Default to one active ticket. Parallel work is allowed only for the
+    parallel-safe pairs in section 7 and only if the user approves it.
+
+### Claim commit
+
+If another session may be working at the same time, commit the claim first:
+
+```text
+chore(state): start TXX
+```
+
+A solo agent may include the claim in the implementation commit instead.
+
+## 2. Status definitions
+
+| Status | Meaning |
+| --- | --- |
+| `todo` | Not ready; blockers are not all done |
+| `ready` | All blockers are done; not claimed |
+| `in_progress` | Claimed by the named owner |
+| `blocked` | Cannot proceed; reason in `Notes` |
+| `done` | Acceptance passed; commit recorded |
+
+## 3. Spec aliases
+
+| Alias | File |
+| --- | --- |
+| PDF | `Full_Stack_Intern_Assignment.pdf` |
+| PROMPT | `PROMPT.md` |
+| SPEC | `docs/SPEC.md` |
+| DATA | `docs/DATA.md` |
+| API | `docs/API.md` |
+| UI | `docs/UI.md` |
+| TEST | `docs/TESTING.md` |
+| REF | `docs/reference/README.md` and any images in `docs/reference/` |
+| PLAN | `PLAN.md` (the ticket section) |
+| STATE | `STATE.md` (this file) |
+
+## 4. Ledger
+
+| ID | Slice | Layer | Status | Blocked by | Owner | Commit | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T00 | Backend scaffold | Backend | `in_progress` | None | codex-main | - | Started 2026-12-12T10:10:19Z |
+| T01 | Data model and seed | Backend | `todo` | T00 | - | - | - |
+| T02 | Frontend scaffold | Frontend | `todo` | T00 | - | - | - |
+| T03 | Static integration | Infra/backend | `todo` | T00, T02 | - | - | - |
+| T04 | Backend auth | Backend | `todo` | T01, T03 | - | - | - |
+| T05 | Frontend auth | Frontend | `todo` | T04 | - | - | - |
+| T06 | Backend ticket read | Backend | `todo` | T04 | - | - | - |
+| T07 | Frontend dashboard | Frontend | `todo` | T06 | - | - | - |
+| T08 | Frontend detail read | Frontend | `todo` | T06, T07 | - | - | - |
+| T09 | Backend ticket create | Backend | `todo` | T06 | - | - | - |
+| T10 | Frontend ticket create | Frontend | `todo` | T09, T07 | - | - | - |
+| T11 | Backend update + history write | Backend | `todo` | T09 | - | - | - |
+| T12 | Frontend edit + assign | Frontend | `todo` | T11, T08 | - | - | - |
+| T13 | Backend notes | Backend | `todo` | T11 | - | - | - |
+| T14 | Frontend notes | Frontend | `todo` | T13, T12 | - | - | - |
+| T15 | Backend history read | Backend | `todo` | T11 | - | - | - |
+| T16 | Frontend history | Frontend | `todo` | T15, T12 | - | - | - |
+| T17 | Backend analytics | Backend | `todo` | T06, T04 | - | - | - |
+| T18 | Frontend analytics | Frontend | `todo` | T17, T05 | - | - | - |
+| T19 | Release and docs | Docs/verification | `todo` | T00-T18 | - | - | - |
+
+## 5. Commit map
+
+Use these exact messages after the ticket is implemented and tested.
+
+| ID | Commit message |
+| --- | --- |
+| T00 | `chore(backend): scaffold FastAPI app, SQLite, Docker, and healthcheck` |
+| T01 | `feat(db): add ticket schema, constraints, indexes, triggers, and demo seed` |
+| T02 | `chore(frontend): scaffold React, Tailwind, router, query client, and app shell` |
+| T03 | `build: serve built React app from the FastAPI container` |
+| T04 | `feat(auth): add Argon2 login, JWT cookie sessions, logout, and me` |
+| T05 | `feat(auth-ui): add login, session bootstrap, and sign out` |
+| T06 | `feat(tickets): add scoped ticket read APIs, agent choices, search, filters, and pagination` |
+| T07 | `feat(tickets-ui): add dashboard with URL-backed filters and pagination` |
+| T08 | `feat(tickets-ui): add read-only ticket detail` |
+| T09 | `feat(tickets): create tickets and onboard new customers with one-time passwords` |
+| T10 | `feat(tickets-ui): add create form and one-time customer password panel` |
+| T11 | `feat(tickets): update tickets, assign agents, enforce transitions, and write history` |
+| T12 | `feat(tickets-ui): add edit form, assignment, and allowed status transitions` |
+| T13 | `feat(notes): add agent-only ticket notes` |
+| T14 | `feat(notes-ui): add agent notes panel` |
+| T15 | `feat(history): expose agent-only ticket change history` |
+| T16 | `feat(history-ui): add agent change history panel` |
+| T17 | `feat(analytics): add agent-only status and category counts` |
+| T18 | `feat(analytics-ui): add CSS bar analytics page` |
+| T19 | `docs: finalize README and release verification` |
+
+## 6. Reading map
+
+Every ticket also requires `STATE`, its `PLAN` section, and the files below.
+
+| ID | Must read before coding |
+| --- | --- |
+| T00 | PDF, PROMPT, SPEC, DATA, API, TEST |
+| T01 | PDF, PROMPT, SPEC, DATA, API, TEST |
+| T02 | PDF, PROMPT, SPEC, UI, API, REF |
+| T03 | PROMPT, API, TEST, UI |
+| T04 | PROMPT, SPEC, API, DATA, TEST |
+| T05 | PROMPT, SPEC, API, UI, REF |
+| T06 | SPEC, API, DATA, TEST |
+| T07 | SPEC, API, UI, REF |
+| T08 | SPEC, API, UI, REF |
+| T09 | SPEC, API, DATA, TEST |
+| T10 | SPEC, API, UI, REF |
+| T11 | SPEC, API, DATA, TEST |
+| T12 | SPEC, API, UI, REF |
+| T13 | SPEC, API, DATA, TEST |
+| T14 | SPEC, API, UI, REF |
+| T15 | SPEC, API, DATA, TEST |
+| T16 | SPEC, API, UI, REF |
+| T17 | SPEC, API, DATA, TEST |
+| T18 | SPEC, API, UI, REF |
+| T19 | PDF, PROMPT, SPEC, DATA, API, UI, TEST, REF |
+
+
+## 7. Parallel-safe work
+
+Default to one active ticket. If the user explicitly approves parallel work,
+these pairs touch disjoint layers and may run after their blockers are done:
+
+- T01 and T02 after T00.
+- T05 and T06 after T04.
+- T08 and T09 after T07.
+- T10 and T11 after T09.
+- T12 and T13 after T11 and T08.
+- T14 and T15 after T13.
+- T16 and T17 after T15 and T12.
+
+Both agents must claim different rows in the ledger before coding. Never run two
+tickets that touch the same migration, shared component, or API area in parallel.
+
+## 8. Global blockers and risks
+
+- **Reference images:** `docs/reference/` currently has only its README. Frontend
+  agents must check it, use any images that are added, and otherwise follow
+  `docs/UI.md` and record the absence in the ledger. This is a risk, not a hard
+  blocker.
+- **Docker/browser availability:** not assumed. T19 must record what actually
+  ran and mark anything unverified.
+- **Submission conflict:** the PDF asks for a GitHub link; `PROMPT.md` forbids
+  creating a remote or pushing. Do not push. Leave submission to the user and
+  report the conflict.
+- **Schema ownership:** T01 owns the schema, migration, triggers, and seed. Later
+  tickets must not add tables or migrations unless a new ticket is created for a
+  real defect.
+- **Fixed stack:** do not add Redis, a separate database server, a UI component
+  library, a chart library, an icon library, a form library, or Playwright.
+- **Secrets:** commit no secrets. The generated key lives in `/data`.
+- **Lockfiles:** pin exact versions and commit both dependency lockfiles.
+- **Parallel edits:** do not edit another owner's ticket files. If a conflict is
+  unavoidable, stop and mark the ticket `blocked`.
+- **Scope creep:** if a ticket needs work outside its scope, split it and add the
+  new ticket to `PLAN.md` and this ledger before coding.
+
+## 9. Per-ticket checklist
+
+Before coding:
+
+- [ ] Read `STATE.md`, the `PLAN.md` ticket, and every required spec.
+- [ ] Confirm every blocker is `done`.
+- [ ] Claim the row with owner and start time.
+- [ ] Confirm no other agent owns overlapping files.
+- [ ] Frontend only: inspect `docs/reference/` before styling.
+
+Before marking done:
+
+- [ ] Every acceptance criterion in the ticket is satisfied.
+- [ ] Required tests or build/manual checks pass.
+- [ ] No future-slice work was added.
+- [ ] No secrets, debug output, dead code, or unused dependencies.
+- [ ] App still starts.
+- [ ] Ledger has `done`, completion time, commit SHA, and a short note.
+- [ ] Commit message matches the commit map exactly.
+- [ ] Nothing was pushed.
+
+## 10. Change log
+
+Append one row per claim, completion, block, or meaningful correction. Do not
+rewrite earlier rows.
+
+| UTC time | Agent | Ticket | Event | Commit |
+| --- | --- | --- | --- | --- |
+| 2026-12-12T09:43:38Z | Codex | - | Created `PLAN.md`, `STATE.md`, reference asset guide, and updated `AGENTS.md` | - |
+| 2026-12-12T09:43:38Z | Codex | - | Renamed the ledger to `STATE.md` per user request | - |
+| 2026-12-12T09:43:38Z | Codex | - | Refined T05/T06 dependencies, agent-choice ownership, and commit messages | - |
+
+## 11. Handoff
+
+Start with T00. After T00 is `done`, T01 and T02 become `ready`. T03 waits for
+both T02 and the relevant T00 foundation. Do not skip T01: every later backend
+ticket depends on its schema and seed.
+
+If you are a fresh agent:
+
+1. Read this file.
+2. Read your ticket in `PLAN.md`.
+3. Read the listed specs.
+4. Claim the row.
+5. Build, test, commit, and update the row.
+
+If a ticket is already `in_progress` under another owner, do not touch it. Choose
+another `ready` ticket only if the user approved parallel work; otherwise stop
+and report the conflict.
+
+
+
+
+

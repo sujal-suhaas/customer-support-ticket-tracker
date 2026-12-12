@@ -1,5 +1,7 @@
 type ErrorFields = Record<string, string>
 
+export const SESSION_EXPIRED_EVENT = 'session-expired'
+
 interface ErrorPayload {
   code?: string
   message?: string
@@ -90,6 +92,13 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   const body = await parseBody(response)
   if (!response.ok) {
     const payload = readErrorPayload(body)
+    if (
+      response.status === 401 &&
+      payload.code === 'unauthenticated' &&
+      typeof window !== 'undefined'
+    ) {
+      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
+    }
     throw new ApiError(
       response.status,
       payload.code ?? 'internal_error',

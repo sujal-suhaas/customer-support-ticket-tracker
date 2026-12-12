@@ -100,6 +100,9 @@ export function TicketEditForm({ ticket, userId }: TicketEditFormProps) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+  const [dirtyFields, setDirtyFields] = useState<Set<keyof FormValues>>(
+    () => new Set(),
+  )
 
   const agentsQuery = useQuery({
     queryKey: ['agents', userId],
@@ -113,6 +116,7 @@ export function TicketEditForm({ ticket, userId }: TicketEditFormProps) {
       void queryClient.invalidateQueries({ queryKey: ['tickets'] })
       void queryClient.invalidateQueries({ queryKey: ['history', updated.id] })
       setValues(valuesFromTicket(updated))
+      setDirtyFields(new Set())
       setFieldErrors({})
       setFormError(null)
       setSaved(true)
@@ -138,6 +142,11 @@ export function TicketEditForm({ ticket, userId }: TicketEditFormProps) {
 
   function setField<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [key]: value }))
+    setDirtyFields((current) => {
+      const next = new Set(current)
+      next.add(key)
+      return next
+    })
     setSaved(false)
     setFormError(null)
 
@@ -167,14 +176,37 @@ export function TicketEditForm({ ticket, userId }: TicketEditFormProps) {
       return
     }
 
-    mutation.mutate({
-      title: values.title.trim(),
-      description: values.description.trim(),
-      priority: values.priority,
-      category: values.category,
-      assignee_id: values.assigneeId ? Number(values.assigneeId) : null,
-      status: values.status,
-    })
+    const changes: TicketUpdateInput = {}
+    const title = values.title.trim()
+    const description = values.description.trim()
+    const assigneeId = values.assigneeId ? Number(values.assigneeId) : null
+    const currentAssigneeId = ticket.assignee?.id ?? null
+
+    if (dirtyFields.has('title') && title !== ticket.title) {
+      changes.title = title
+    }
+    if (dirtyFields.has('description') && description !== ticket.description) {
+      changes.description = description
+    }
+    if (dirtyFields.has('priority') && values.priority !== ticket.priority) {
+      changes.priority = values.priority
+    }
+    if (dirtyFields.has('category') && values.category !== ticket.category) {
+      changes.category = values.category
+    }
+    if (dirtyFields.has('assigneeId') && assigneeId !== currentAssigneeId) {
+      changes.assignee_id = assigneeId
+    }
+    if (dirtyFields.has('status') && values.status !== ticket.status) {
+      changes.status = values.status
+    }
+
+    if (Object.keys(changes).length === 0) {
+      setSaved(true)
+      return
+    }
+
+    mutation.mutate(changes)
   }
 
   const statusOptions = [ticket.status, ...STATUS_TRANSITIONS[ticket.status]]

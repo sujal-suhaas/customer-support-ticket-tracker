@@ -3,20 +3,20 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from sqlalchemy import func, or_, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import func, or_, select, update
+from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.errors import AppError
 from app.core.security import generate_temporary_password, hash_password
+from app.core.text import normalize_search_text
 from app.core.time import utc_now
 from app.models import Ticket, TicketHistory, User
-from app.models.constants import STATUS_TRANSITIONS
+from app.models.constants import MAX_SQLITE_INTEGER, STATUS_TRANSITIONS
 from app.schemas.tickets import TicketCreateRequest, TicketUpdateRequest
 from app.services.auth import normalize_email
 
 _POSITIVE_INTEGER = re.compile(r"[0-9]+")
-_MAX_SQLITE_INTEGER = 2**63 - 1
 
 
 @dataclass(frozen=True)
@@ -42,6 +42,11 @@ def _is_email_conflict(exc: IntegrityError) -> bool:
     return "unique" in message and "users.email" in message
 
 
+def _is_sqlite_busy(exc: OperationalError) -> bool:
+    message = str(exc.orig).lower()
+    return "locked" in message or "busy" in message
+
+
 def _search_condition(q: str | None):
     if q is None:
         return None
@@ -49,13 +54,13 @@ def _search_condition(q: str | None):
     if not needle:
         return None
 
-    pattern = f"%{_escape_like(needle.lower())}%"
+    pattern = f"%{_escape_like(normalize_search_text(needle))}%"
     return or_(
-        func.lower(Ticket.title).like(pattern, escape="\\"),
+        func.normalize_text(Ticket.title).like(pattern, escape="\\"),
         Ticket.customer.has(
             or_(
-                func.lower(User.name).like(pattern, escape="\\"),
-                func.lower(User.email).like(pattern, escape="\\"),
+                func.normalize_text(User.name).like(pattern, escape="\\"),
+                func.normalize_text(User.email).like(pattern, escape="\\"),
             )
         ),
     )
@@ -118,7 +123,7 @@ class TicketService:
             raise AppError(422, "validation_error", "Request validation failed", fields)
 
         assignee_id = int(assignee)
-        if assignee_id < 1 or assignee_id > _MAX_SQLITE_INTEGER:
+        if assignee_id < 1 or assignee_id > MAX_SQLITE_INTEGER:
             raise AppError(422, "validation_error", "Request validation failed", fields)
 
         is_agent = self.db.scalar(
@@ -149,24 +154,54 @@ class TicketService:
     def update_ticket(
         self, agent: User, ticket_id: int, data: TicketUpdateRequest
     ) -> Ticket:
-        ticket = self._get_ticket_for_update(ticket_id)
+        expected_status: str | None = None
+        for attempt in range(2):
+            ticket = self._get_ticket_for_update(ticket_id)
+            if expected_status is not None and ticket.status != expected_status:
+                raise AppError(
+                    409,
+                    "invalid_transition",
+                    "Ticket status changed; refresh and retry",
+                )
+            if expected_status is None:
+                expected_status = ticket.status
+            try:
+                return self._apply_update(agent, ticket, data, expected_status)
+            except OperationalError as exc:
+                self.db.rollback()
+                if _is_sqlite_busy(exc) and attempt == 0:
+                    continue
+                if _is_sqlite_busy(exc):
+                    raise AppError(503, "unavailable", "Please retry") from exc
+                raise
+
+        raise AppError(503, "unavailable", "Please retry")
+
+    def _apply_update(
+        self,
+        agent: User,
+        ticket: Ticket,
+        data: TicketUpdateRequest,
+        expected_status: str,
+    ) -> Ticket:
         supplied = data.model_fields_set
         new_assignee = self._validated_assignee(ticket, data, supplied)
         new_status = self._validated_status(ticket, data, supplied)
 
         now = utc_now()
         history: list[TicketHistory] = []
+        values: dict[str, object] = {}
         changed = False
 
         if "title" in supplied and data.title is not None and data.title != ticket.title:
-            ticket.title = data.title
+            values["title"] = data.title
             changed = True
         if (
             "description" in supplied
             and data.description is not None
             and data.description != ticket.description
         ):
-            ticket.description = data.description
+            values["description"] = data.description
             changed = True
         if "status" in supplied and new_status != ticket.status:
             history.append(
@@ -179,7 +214,7 @@ class TicketService:
                     changed_at=now,
                 )
             )
-            ticket.status = new_status
+            values["status"] = new_status
             changed = True
         if (
             "priority" in supplied
@@ -196,7 +231,7 @@ class TicketService:
                     changed_at=now,
                 )
             )
-            ticket.priority = data.priority
+            values["priority"] = data.priority
             changed = True
         if (
             "category" in supplied
@@ -213,7 +248,7 @@ class TicketService:
                     changed_at=now,
                 )
             )
-            ticket.category = data.category
+            values["category"] = data.category
             changed = True
         if "assignee_id" in supplied and ticket.assignee_id != (
             new_assignee.id if new_assignee is not None else None
@@ -228,20 +263,35 @@ class TicketService:
                     changed_at=now,
                 )
             )
-            ticket.assignee = new_assignee
+            values["assignee_id"] = new_assignee.id if new_assignee is not None else None
             changed = True
 
         if not changed:
             return ticket
 
-        ticket.updated_at = now
+        values["updated_at"] = now
+        result = self.db.execute(
+            update(Ticket)
+            .where(Ticket.id == ticket.id, Ticket.status == expected_status)
+            .values(**values)
+            .execution_options(synchronize_session=False)
+        )
+        if result.rowcount != 1:
+            self.db.rollback()
+            raise AppError(
+                409,
+                "invalid_transition",
+                "Ticket status changed; refresh and retry",
+            )
+
         self.db.add_all(history)
         try:
             self.db.commit()
         except Exception:
             self.db.rollback()
             raise
-        return ticket
+        self.db.expire_all()
+        return self._get_ticket_for_update(ticket.id)
 
     def _get_ticket_for_update(self, ticket_id: int) -> Ticket:
         ticket = self.db.scalar(

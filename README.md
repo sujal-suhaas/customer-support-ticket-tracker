@@ -38,20 +38,33 @@ categories, 4 unassigned tickets, 6 notes, and history rows.
 
 ## Tests
 
-Backend (200 tests, temporary SQLite database per test):
+Backend tests use a temporary SQLite database per test:
+
+macOS/Linux:
 
 ```sh
 cd backend
-python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
-.\.venv\Scripts\python -m pytest -q
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
-Frontend:
+Windows PowerShell:
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Frontend (`npm install` works on npm 10 and newer):
 
 ```sh
 cd frontend
-npm ci
+npm install
 npm run build
 ```
 

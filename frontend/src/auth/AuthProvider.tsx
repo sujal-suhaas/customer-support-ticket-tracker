@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { ApiError } from '../api/client'
+import { ApiError, SESSION_EXPIRED_EVENT } from '../api/client'
 import {
   fetchCurrentUser,
   login as loginRequest,
@@ -29,6 +29,18 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [status, setStatus] = useState<AuthStatus>('loading')
+
+  useEffect(() => {
+    const handleExpiredSession = () => {
+      setUser(null)
+      setStatus('unauthenticated')
+    }
+
+    window.addEventListener(SESSION_EXPIRED_EVENT, handleExpiredSession)
+    return () => {
+      window.removeEventListener(SESSION_EXPIRED_EVENT, handleExpiredSession)
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false

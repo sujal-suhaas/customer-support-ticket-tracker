@@ -13,7 +13,7 @@ from pydantic import (
     model_validator,
 )
 
-_MAX_SQLITE_INTEGER = 2**63 - 1
+from app.models.constants import MAX_SQLITE_INTEGER
 
 TicketTitle = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)
@@ -77,7 +77,7 @@ class TicketCreateRequest(BaseModel):
     customer_email: EmailStr
     priority: TicketPriority
     category: TicketCategory
-    assignee_id: Annotated[int, Field(ge=1, le=_MAX_SQLITE_INTEGER)] | None = None
+    assignee_id: Annotated[int, Field(ge=1, le=MAX_SQLITE_INTEGER)] | None = None
 
     @field_validator("customer_email", mode="before")
     @classmethod
@@ -97,7 +97,7 @@ class TicketUpdateRequest(BaseModel):
     description: TicketDescription | None = None
     priority: TicketPriority | None = None
     category: TicketCategory | None = None
-    assignee_id: Annotated[int, Field(ge=1, le=_MAX_SQLITE_INTEGER)] | None = None
+    assignee_id: Annotated[int, Field(ge=1, le=MAX_SQLITE_INTEGER)] | None = None
     status: TicketStatus | None = None
 
     @field_validator("title", "description", "priority", "category", "status")

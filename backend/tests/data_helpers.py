@@ -10,6 +10,8 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.core.sqlite import configure_sqlite_connection
+
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 
@@ -53,11 +55,7 @@ def open_database(database_url: str, data_dir: Path) -> TempDatabase:
 
     @event.listens_for(engine, "connect")
     def _set_sqlite_pragmas(dbapi_connection, _connection_record) -> None:
-        cursor = dbapi_connection.cursor()
-        cursor.execute("PRAGMA foreign_keys=ON")
-        cursor.execute("PRAGMA journal_mode=WAL")
-        cursor.execute("PRAGMA busy_timeout=5000")
-        cursor.close()
+        configure_sqlite_connection(dbapi_connection, _connection_record)
 
     factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False, class_=Session)
     return TempDatabase(

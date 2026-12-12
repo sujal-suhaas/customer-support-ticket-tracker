@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.auth import require_agent
 from app.db import get_db
 from app.models import User
+from app.models.constants import MAX_SQLITE_INTEGER
 from app.schemas.notes import Note, NoteCreateRequest, NoteListResponse
 from app.services.notes import NoteService
 
@@ -16,7 +17,7 @@ router = APIRouter(prefix="/tickets", tags=["notes"])
 
 @router.get("/{ticket_id}/notes", response_model=NoteListResponse)
 def list_notes(
-    ticket_id: Annotated[int, Path(ge=1)],
+    ticket_id: Annotated[int, Path(ge=1, le=MAX_SQLITE_INTEGER)],
     _: User = Depends(require_agent),
     db: Session = Depends(get_db),
 ) -> NoteListResponse:
@@ -26,7 +27,7 @@ def list_notes(
 
 @router.post("/{ticket_id}/notes", status_code=201, response_model=Note)
 def create_note(
-    ticket_id: Annotated[int, Path(ge=1)],
+    ticket_id: Annotated[int, Path(ge=1, le=MAX_SQLITE_INTEGER)],
     payload: NoteCreateRequest,
     user: User = Depends(require_agent),
     db: Session = Depends(get_db),

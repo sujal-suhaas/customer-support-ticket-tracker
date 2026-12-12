@@ -5,6 +5,8 @@ PRIORITY_VALUES = ("Low", "Medium", "High", "Urgent")
 STATUS_VALUES = ("Open", "In Progress", "Awaiting Customer", "Resolved", "Closed")
 CATEGORY_VALUES = ("Billing", "Technical", "Account", "General")
 HISTORY_FIELD_VALUES = ("status", "priority", "category", "assignee")
+MAX_SQLITE_INTEGER = 2**63 - 1
+MAX_PAGE = 1_000_000
 
 STATUS_TRANSITIONS: dict[str, tuple[str, ...]] = {
     "Open": ("In Progress",),

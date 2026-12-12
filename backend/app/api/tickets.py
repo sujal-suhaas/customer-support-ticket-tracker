@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.auth import get_current_user, require_agent
 from app.db import get_db
 from app.models import User
+from app.models.constants import MAX_PAGE, MAX_SQLITE_INTEGER
 from app.schemas.tickets import (
     TicketCreateRequest,
     TicketCreateResponse,
@@ -34,7 +35,7 @@ def list_tickets(
     priority: PriorityFilter | None = None,
     category: CategoryFilter | None = None,
     assignee: str | None = None,
-    page: Annotated[int, Query(ge=1)] = 1,
+    page: Annotated[int, Query(ge=1, le=MAX_PAGE)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> TicketListResponse:
     result = TicketService(db).list_tickets(
@@ -57,7 +58,7 @@ def list_tickets(
 
 @router.get("/{ticket_id}", response_model=TicketDetail)
 def get_ticket(
-    ticket_id: Annotated[int, Path(ge=1)],
+    ticket_id: Annotated[int, Path(ge=1, le=MAX_SQLITE_INTEGER)],
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> TicketDetail:
@@ -67,7 +68,7 @@ def get_ticket(
 
 @router.patch("/{ticket_id}", response_model=TicketDetail)
 def update_ticket(
-    ticket_id: Annotated[int, Path(ge=1)],
+    ticket_id: Annotated[int, Path(ge=1, le=MAX_SQLITE_INTEGER)],
     payload: TicketUpdateRequest,
     user: User = Depends(require_agent),
     db: Session = Depends(get_db),

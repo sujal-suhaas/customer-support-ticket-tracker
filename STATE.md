@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T10:10:19Z`
+Last updated: `2026-12-12T10:27:00Z`
 Plan: `PLAN.md` (version 1)
-Current phase: Foundation
-Next ready ticket: **T00**
-Active ticket: **T00 (codex-main)**
-Last completed ticket: **none**
+Current phase: Data and frontend foundation
+Next ready ticket: **T01, T02**
+Active ticket: **none**
+Last completed ticket: **T00 (a75582f)**
 
 ## 1. Rules for every agent
 
@@ -72,7 +72,7 @@ A solo agent may include the claim in the implementation commit instead.
 
 | ID | Slice | Layer | Status | Blocked by | Owner | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T00 | Backend scaffold | Backend | `in_progress` | None | codex-main | - | Started 2026-12-12T10:10:19Z |
+| T00 | Backend scaffold | Backend | `done` | None | codex-main | `a75582f` | Completed 2026-12-12T10:25:19Z. Health, tests, non-root container, persistent secret, and JSON 404 verified. |
 | T01 | Data model and seed | Backend | `todo` | T00 | - | - | - |
 | T02 | Frontend scaffold | Frontend | `todo` | T00 | - | - | - |
 | T03 | Static integration | Infra/backend | `todo` | T00, T02 | - | - | - |
@@ -218,6 +218,7 @@ rewrite earlier rows.
 | 2026-12-12T09:43:38Z | Codex | - | Created `PLAN.md`, `STATE.md`, reference asset guide, and updated `AGENTS.md` | - |
 | 2026-12-12T09:43:38Z | Codex | - | Renamed the ledger to `STATE.md` per user request | - |
 | 2026-12-12T09:43:38Z | Codex | - | Refined T05/T06 dependencies, agent-choice ownership, and commit messages | - |
+| 2026-12-12T10:25:19Z | Codex | T00 | Completed backend scaffold; Docker smoke test and 5 tests pass | `a75582f` |
 
 ## 11. Handoff
 

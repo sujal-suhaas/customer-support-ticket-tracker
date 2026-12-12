@@ -115,8 +115,11 @@ time.
 - Audit export, richer analytics, attachment support, and rate limiting.
 - More browser coverage in CI and load/concurrency tests around ticket updates.
 
-## Scope notes
+## Repository
 
-The assignment PDF asks for a GitHub repo link. `PROMPT.md` forbids creating a
-remote or pushing, so this repository has no remote and nothing was pushed. The
-user must create and submit the remote if needed.
+Published at
+[github.com/sujal-suhaas/eb1aexperts-assessment](https://github.com/sujal-suhaas/eb1aexperts-assessment)
+on `master`. The repository was created private when the push was requested.
+Change its visibility in GitHub settings, or run
+`gh repo edit sujal-suhaas/eb1aexperts-assessment --visibility public`, if
+reviewers need anonymous access.

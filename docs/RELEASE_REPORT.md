@@ -58,13 +58,12 @@ The `Loading…`, `Loading notes…`, `Loading history…`, and
 | Bonus: pagination | Pass | Server-side page size 10, page 1..N checks |
 | Tech stack | Pass | FastAPI, SQLAlchemy, Pydantic, Alembic, React, TypeScript, Vite, Tailwind |
 | README: setup/run, design decisions, improvements | Pass | `README.md` |
-| Submission: GitHub repo link | Not verified | No remote/push by instruction; user must create and submit it |
+| Submission: GitHub repo link | Pass | Published at `https://github.com/sujal-suhaas/eb1aexperts-assessment` on `master`; repository is currently private |
 
 ## 3. Limitations and deviations
 
-- **GitHub submission conflict:** the PDF asks for a GitHub repo link, while
-  `PROMPT.md` forbids creating a remote or pushing. No remote exists and nothing
-  was pushed.
+- **Repository visibility:** the repository was created private when the user
+  requested the push. Make it public if reviewers need anonymous access.
 - SQLite runs with one worker by design. Search uses `LIKE '%q%'`, which is
   adequate for the demo scale but not indexed substring search.
 - Temporary passwords are shown once; there is no email delivery or reset flow.
@@ -76,5 +75,5 @@ The `Loading…`, `Loading notes…`, `Loading history…`, and
   truth.
 - Playwright was temporary verification tooling and is not an application
   dependency.
-- Verification used a fresh Docker volume, not a remote clone, because no remote
-  was created.
+- Verification used a fresh Docker volume; the GitHub repository was created
+  after verification, so the release run was not performed from a remote clone.

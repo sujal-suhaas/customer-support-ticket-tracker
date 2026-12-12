@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T10:29:56Z`
+Last updated: `2026-12-12T10:37:46Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Data and frontend foundation
-Next ready ticket: **T03 (after T01, T02)**
-Active ticket: **T01 (codex-db), T02 (codex-ui)**
-Last completed ticket: **T00 (a75582f)**
+Next ready ticket: **T03 (after T02)**
+Active ticket: **T02 (codex-ui)**
+Last completed ticket: **T01 (cce96a8)**
 
 ## 1. Rules for every agent
 
@@ -73,7 +73,7 @@ A solo agent may include the claim in the implementation commit instead.
 | ID | Slice | Layer | Status | Blocked by | Owner | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T00 | Backend scaffold | Backend | `done` | None | codex-main | `a75582f` | Completed 2026-12-12T10:25:19Z. Health, tests, non-root container, persistent secret, and JSON 404 verified. |
-| T01 | Data model and seed | Backend | `in_progress` | T00 | codex-db | - | Started 2026-12-12T10:29:56Z |
+| T01 | Data model and seed | Backend | `done` | T00 | codex-db | `cce96a8` | Completed 2026-12-12T10:37:46Z. 19 tests pass; migration, seed counts, idempotence, and triggers verified. |
 | T02 | Frontend scaffold | Frontend | `in_progress` | T00 | codex-ui | - | Started 2026-12-12T10:29:56Z |
 | T03 | Static integration | Infra/backend | `todo` | T00, T02 | - | - | - |
 | T04 | Backend auth | Backend | `todo` | T01, T03 | - | - | - |
@@ -221,6 +221,7 @@ rewrite earlier rows.
 | 2026-12-12T10:25:19Z | Codex | T00 | Completed backend scaffold; Docker smoke test and 5 tests pass | `a75582f` |
 | 2026-12-12T10:29:56Z | Codex | T01 | Claimed for parallel backend work | - |
 | 2026-12-12T10:29:56Z | Codex | T02 | Claimed for parallel frontend work | - |
+| 2026-12-12T10:37:46Z | codex-db | T01 | Schema, migration, seed, and data tests complete; 19 passed | `cce96a8` |
 
 ## 11. Handoff
 

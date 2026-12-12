@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T13:48:37Z`
+Last updated: `2026-12-12T14:11:17Z`
 Plan: `PLAN.md` (version 1)
-Current phase: Feature implementation
-Next ready ticket: **None; T16 and T18 in progress**
-Active ticket: **T16 (codex-history-ui), T18 (codex-analytics-ui)**
-Last completed ticket: **T14 (9d76171)**
+Current phase: Release verification
+Next ready ticket: **T19**
+Active ticket: **none**
+Last completed ticket: **T18 (e756bf1)**
 
 ## 1. Rules for every agent
 
@@ -88,9 +88,9 @@ A solo agent may include the claim in the implementation commit instead.
 | T13 | Backend notes | Backend | `done` | T11 | codex-notes | `eeee383` | Completed 2026-12-12T13:03:00Z. 19 notes tests; 174 backend tests pass. |
 | T14 | Frontend notes | Frontend | `done` | T13, T12 | codex-notes-ui | `9d76171` | Completed 2026-12-12T13:48:00Z. Build passed; 36/36 Playwright checks at 375px; no reference images. |
 | T15 | Backend history read | Backend | `done` | T11 | codex-history | `787220f` | Completed 2026-12-12T13:27:33Z. 192 backend tests pass. |
-| T16 | Frontend history | Frontend | `in_progress` | T15, T12 | codex-history-ui | - | Started 2026-12-12T13:48:37Z |
+| T16 | Frontend history | Frontend | `done` | T15, T12 | codex-history-ui | `24a4260` | Completed 2026-12-12T14:11:17Z. Build passed; 40/40 Playwright checks at 375px; no reference images. |
 | T17 | Backend analytics | Backend | `done` | T06, T04 | codex-analytics | `bf73aba` | Completed 2026-12-12T13:46:06Z. Agent-only counts, zero-fill order, 401/403 coverage; 200 backend tests pass. |
-| T18 | Frontend analytics | Frontend | `in_progress` | T17, T05 | codex-analytics-ui | - | Started 2026-12-12T13:48:37Z |
+| T18 | Frontend analytics | Frontend | `done` | T17, T05 | codex-analytics-ui | `e756bf1` | Completed 2026-12-12T14:11:17Z. Build passed; 55/55 Playwright checks at 375px; agent-only nav/route. |
 | T19 | Release and docs | Docs/verification | `todo` | T00-T18 | - | - | - |
 
 ## 5. Commit map
@@ -253,6 +253,8 @@ rewrite earlier rows.
 | 2026-12-12T13:48:00Z | codex-notes-ui | T14 | Agent notes panel complete; build and 36/36 browser checks pass | `9d76171` |
 | 2026-12-12T13:48:37Z | Codex | T16 | Claimed history UI in parallel | - |
 | 2026-12-12T13:48:37Z | Codex | T18 | Claimed analytics UI in parallel | - |
+| 2026-12-12T14:11:17Z | codex-history-ui | T16 | History panel complete; build and 40/40 browser checks pass | `24a4260` |
+| 2026-12-12T14:11:17Z | codex-analytics-ui | T18 | Analytics page complete; build and 55/55 browser checks pass | `e756bf1` |
 
 ## 11. Handoff
 

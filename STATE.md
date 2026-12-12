@@ -4,7 +4,7 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T14:34:21Z`
+Last updated: `2026-12-12T17:08:03Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Complete
 Next ready ticket: **None**
@@ -172,9 +172,9 @@ tickets that touch the same migration, shared component, or API area in parallel
   blocker.
 - **Docker/browser availability:** not assumed. T19 must record what actually
   ran and mark anything unverified.
-- **Submission conflict:** the PDF asks for a GitHub link; `PROMPT.md` forbids
-  creating a remote or pushing. Do not push. Leave submission to the user and
-  report the conflict.
+- **Repository publishing:** the user explicitly requested a push on
+  2026-12-12. `origin` is `https://github.com/sujal-suhaas/eb1aexperts-assessment`
+  and `master` tracks `origin/master`. The repository is currently private.
 - **Schema ownership:** T01 owns the schema, migration, triggers, and seed. Later
   tickets must not add tables or migrations unless a new ticket is created for a
   real defect.
@@ -206,7 +206,7 @@ Before marking done:
 - [ ] App still starts.
 - [ ] Ledger has `done`, completion time, commit SHA, and a short note.
 - [ ] Commit message matches the commit map exactly.
-- [ ] Nothing was pushed.
+- [ ] Pushed only after explicit user approval.
 
 ## 10. Change log
 
@@ -257,6 +257,8 @@ rewrite earlier rows.
 | 2026-12-12T14:11:17Z | codex-analytics-ui | T18 | Analytics page complete; build and 55/55 browser checks pass | `e756bf1` |
 | 2026-12-12T14:12:20Z | Codex | T19 | Claimed release verification and docs | - |
 | 2026-12-12T14:34:21Z | codex-release | T19 | Release verification complete; fresh volume, persistence, 53/53 API and 68/68 browser checks pass | `66e8898` |
+| 2026-12-12T17:08:03Z | Codex | - | Listed demo passwords, created private GitHub repository, and pushed `master` | `34b1542` |
+| 2026-12-12T17:08:03Z | Codex | - | Corrected README and release report to reflect the published repository | `dc33bbd` |
 
 ## 11. Handoff
 
@@ -265,8 +267,8 @@ Run `docker compose up --build`, open `http://localhost:8000`, and see
 `README.md` and `docs/RELEASE_REPORT.md` for the final state.
 
 Fresh-agent rules still apply: read this file and the relevant specs, claim a new
-ticket if one is added, test it, and commit locally only. No remote exists and
-nothing was pushed.
+ticket if one is added, test it, and commit. `origin` exists and `master` tracks
+it; push only when the user explicitly asks.
 
 
 

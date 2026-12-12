@@ -4,11 +4,11 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T14:11:17Z`
+Last updated: `2026-12-12T14:12:20Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Release verification
-Next ready ticket: **T19**
-Active ticket: **none**
+Next ready ticket: **None; T19 in progress**
+Active ticket: **T19 (codex-release)**
 Last completed ticket: **T18 (e756bf1)**
 
 ## 1. Rules for every agent
@@ -91,7 +91,7 @@ A solo agent may include the claim in the implementation commit instead.
 | T16 | Frontend history | Frontend | `done` | T15, T12 | codex-history-ui | `24a4260` | Completed 2026-12-12T14:11:17Z. Build passed; 40/40 Playwright checks at 375px; no reference images. |
 | T17 | Backend analytics | Backend | `done` | T06, T04 | codex-analytics | `bf73aba` | Completed 2026-12-12T13:46:06Z. Agent-only counts, zero-fill order, 401/403 coverage; 200 backend tests pass. |
 | T18 | Frontend analytics | Frontend | `done` | T17, T05 | codex-analytics-ui | `e756bf1` | Completed 2026-12-12T14:11:17Z. Build passed; 55/55 Playwright checks at 375px; agent-only nav/route. |
-| T19 | Release and docs | Docs/verification | `todo` | T00-T18 | - | - | - |
+| T19 | Release and docs | Docs/verification | `in_progress` | T00-T18 | codex-release | - | Started 2026-12-12T14:12:20Z |
 
 ## 5. Commit map
 
@@ -255,6 +255,7 @@ rewrite earlier rows.
 | 2026-12-12T13:48:37Z | Codex | T18 | Claimed analytics UI in parallel | - |
 | 2026-12-12T14:11:17Z | codex-history-ui | T16 | History panel complete; build and 40/40 browser checks pass | `24a4260` |
 | 2026-12-12T14:11:17Z | codex-analytics-ui | T18 | Analytics page complete; build and 55/55 browser checks pass | `e756bf1` |
+| 2026-12-12T14:12:20Z | Codex | T19 | Claimed release verification and docs | - |
 
 ## 11. Handoff
 

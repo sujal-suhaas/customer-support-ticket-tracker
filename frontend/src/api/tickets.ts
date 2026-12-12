@@ -1,0 +1,81 @@
+import { apiRequest } from './client'
+
+export const STATUSES = [
+  'Open',
+  'In Progress',
+  'Awaiting Customer',
+  'Resolved',
+  'Closed',
+] as const
+export type Status = (typeof STATUSES)[number]
+
+export const PRIORITIES = ['Low', 'Medium', 'High', 'Urgent'] as const
+export type Priority = (typeof PRIORITIES)[number]
+
+export const CATEGORIES = ['Billing', 'Technical', 'Account', 'General'] as const
+export type Category = (typeof CATEGORIES)[number]
+
+export interface UserRef {
+  id: number
+  name: string
+}
+
+export interface CustomerRef extends UserRef {
+  email: string
+}
+
+export type AgentOption = UserRef
+
+export interface TicketSummary {
+  id: number
+  title: string
+  customer: CustomerRef
+  assignee: UserRef | null
+  priority: Priority
+  status: Status
+  category: Category
+  created_at: string
+  updated_at: string
+}
+
+export interface TicketListResponse {
+  items: TicketSummary[]
+  total: number
+  page: number
+  page_size: number
+}
+
+export interface TicketListQuery {
+  q?: string
+  status?: Status
+  priority?: Priority
+  category?: Category
+  assignee?: string
+  page?: number
+}
+
+interface AgentListResponse {
+  items: AgentOption[]
+}
+
+export async function fetchTickets(
+  query: TicketListQuery,
+  signal?: AbortSignal,
+): Promise<TicketListResponse> {
+  const search = new URLSearchParams()
+  if (query.q) search.set('q', query.q)
+  if (query.status) search.set('status', query.status)
+  if (query.priority) search.set('priority', query.priority)
+  if (query.category) search.set('category', query.category)
+  if (query.assignee) search.set('assignee', query.assignee)
+  if (query.page !== undefined) search.set('page', String(query.page))
+
+  const queryString = search.toString()
+  const suffix = queryString ? `?${queryString}` : ''
+  return apiRequest<TicketListResponse>(`/api/tickets${suffix}`, { signal })
+}
+
+export async function fetchAgents(signal?: AbortSignal): Promise<AgentOption[]> {
+  const response = await apiRequest<AgentListResponse>('/api/agents', { signal })
+  return response.items
+}

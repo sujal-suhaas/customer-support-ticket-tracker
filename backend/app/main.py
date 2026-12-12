@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from app.api.agents import router as agents_router
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
+from app.api.history import router as history_router
 from app.api.notes import router as notes_router
 from app.api.tickets import router as tickets_router
 from app.core.errors import register_exception_handlers
@@ -26,6 +27,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router, prefix="/api")
     app.include_router(health_router, prefix="/api")
     app.include_router(tickets_router, prefix="/api")
+    app.include_router(history_router, prefix="/api")
     app.include_router(notes_router, prefix="/api")
 
     assets_dir = STATIC_DIR / "assets"

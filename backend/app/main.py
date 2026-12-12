@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.agents import router as agents_router
+from app.api.analytics import router as analytics_router
 from app.api.auth import router as auth_router
 from app.api.health import router as health_router
 from app.api.history import router as history_router
@@ -23,6 +24,7 @@ STATIC_DIR = Path(
 def create_app() -> FastAPI:
     app = FastAPI(title="Ticket Tracker", docs_url=None, redoc_url=None, openapi_url=None)
     register_exception_handlers(app)
+    app.include_router(analytics_router, prefix="/api")
     app.include_router(agents_router, prefix="/api")
     app.include_router(auth_router, prefix="/api")
     app.include_router(health_router, prefix="/api")

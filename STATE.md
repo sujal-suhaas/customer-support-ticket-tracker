@@ -4,12 +4,12 @@
 > repository, including agents in separate chat sessions. Read it before
 > opening `PLAN.md` or any code. Update it before and after every ticket.
 
-Last updated: `2026-12-12T13:27:33Z`
+Last updated: `2026-12-12T13:46:06Z`
 Plan: `PLAN.md` (version 1)
 Current phase: Feature implementation
-Next ready ticket: **None; T14 and T17 in progress**
-Active ticket: **T14 (codex-notes-ui), T17 (codex-analytics)**
-Last completed ticket: **T15 (787220f)**
+Next ready ticket: **T16 and T18 (after T14/T17)**
+Active ticket: **T14 (codex-notes-ui)**
+Last completed ticket: **T17 (920788a)**
 
 ## 1. Rules for every agent
 
@@ -89,7 +89,7 @@ A solo agent may include the claim in the implementation commit instead.
 | T14 | Frontend notes | Frontend | `in_progress` | T13, T12 | codex-notes-ui | - | Started 2026-12-12T13:27:33Z |
 | T15 | Backend history read | Backend | `done` | T11 | codex-history | `787220f` | Completed 2026-12-12T13:27:33Z. 192 backend tests pass. |
 | T16 | Frontend history | Frontend | `todo` | T15, T12 | - | - | - |
-| T17 | Backend analytics | Backend | `in_progress` | T06, T04 | codex-analytics | - | Started 2026-12-12T13:27:33Z |
+| T17 | Backend analytics | Backend | `done` | T06, T04 | codex-analytics | `920788a` | Completed 2026-12-12T13:46:06Z. Agent-only counts, zero-fill order, 401/403 coverage; 200 backend tests pass. |
 | T18 | Frontend analytics | Frontend | `todo` | T17, T05 | - | - | - |
 | T19 | Release and docs | Docs/verification | `todo` | T00-T18 | - | - | - |
 
@@ -249,6 +249,7 @@ rewrite earlier rows.
 | 2026-12-12T13:27:33Z | codex-history | T15 | Agent-only history read complete; 192 backend tests pass | `787220f` |
 | 2026-12-12T13:27:33Z | Codex | T14 | Claimed notes UI in parallel | - |
 | 2026-12-12T13:27:33Z | Codex | T17 | Claimed analytics backend in parallel | - |
+| 2026-12-12T13:46:06Z | codex-analytics | T17 | Agent-only analytics counts complete; 8 analytics tests, 200 total pass | `920788a` |
 
 ## 11. Handoff
 

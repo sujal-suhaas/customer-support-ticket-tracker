@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import {
   fetchAgents,
   fetchTickets,
@@ -64,6 +65,17 @@ export function TicketsPage() {
 
   return (
     <div>
+      {isAgent && (
+        <div className="mb-4">
+          <Link
+            className="inline-flex min-h-11 items-center rounded-md bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
+            to="/tickets/new"
+          >
+            New ticket
+          </Link>
+        </div>
+      )}
+
       <TicketFilters
         isAgent={isAgent}
         params={params}

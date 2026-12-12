@@ -59,6 +59,21 @@ export interface TicketListQuery {
   page?: number
 }
 
+export interface CreateTicketInput {
+  title: string
+  description: string
+  customer_name?: string
+  customer_email: string
+  priority: Priority
+  category: Category
+  assignee_id?: number | null
+}
+
+export interface CreateTicketResponse {
+  ticket: TicketDetail
+  temporary_password: string | null
+}
+
 interface AgentListResponse {
   items: AgentOption[]
 }
@@ -82,6 +97,13 @@ export async function fetchTickets(
 
 export async function fetchTicket(id: number, signal?: AbortSignal): Promise<TicketDetail> {
   return apiRequest<TicketDetail>(`/api/tickets/${id}`, { signal })
+}
+
+export async function createTicket(input: CreateTicketInput): Promise<CreateTicketResponse> {
+  return apiRequest<CreateTicketResponse>('/api/tickets', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  })
 }
 
 export async function fetchAgents(signal?: AbortSignal): Promise<AgentOption[]> {

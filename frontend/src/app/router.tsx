@@ -1,7 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AppShell } from './AppShell'
-import { DefaultRedirect, PublicOnlyRoute, RequireAuth } from '../auth/guards'
+import { DefaultRedirect, PublicOnlyRoute, RequireAuth, RequireRole } from '../auth/guards'
 import { LoginPage } from '../pages/LoginPage'
+import { NewTicketPage } from '../pages/NewTicketPage'
 import { TicketDetailPage } from '../pages/TicketDetailPage'
 import { TicketsPage } from '../pages/TicketsPage'
 
@@ -28,6 +29,14 @@ export const router = createBrowserRouter([
           <RequireAuth>
             <TicketsPage />
           </RequireAuth>
+        ),
+      },
+      {
+        path: 'tickets/new',
+        element: (
+          <RequireRole role="agent">
+            <NewTicketPage />
+          </RequireRole>
         ),
       },
       {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
+import type { UserRole } from '../api/auth'
 import { useAuth } from './AuthProvider'
 
 function LoadingLine() {
@@ -29,6 +30,30 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }
   if (status === 'unauthenticated') {
     return <Navigate replace to="/login" />
+  }
+  return <>{children}</>
+}
+
+export function RequireRole({
+  role,
+  children,
+}: {
+  role: UserRole
+  children: ReactNode
+}) {
+  const { status, user } = useAuth()
+
+  if (status === 'loading') {
+    return <LoadingLine />
+  }
+  if (status === 'error') {
+    return <AuthErrorLine />
+  }
+  if (status === 'unauthenticated' || !user) {
+    return <Navigate replace to="/login" />
+  }
+  if (user.role !== role) {
+    return <Navigate replace to="/tickets" />
   }
   return <>{children}</>
 }
